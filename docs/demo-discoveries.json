@@ -1,0 +1,27 @@
+{
+  "title": "רפואה: סיפור הגילויים",
+  "kicker": "אלפיים וארבע מאות שנה, על מפה אחת",
+  "promise": "איך למדנו לקרוא את הגוף",
+  "closeBig": "כל רשת היא גילוי",
+  "close": "חמישה עשר גילויים, מקוס ועד רחובות, וכל אחד עם מקור",
+  "url": "refua-gh.vercel.app",
+  "owner": "A&I · אד׳ ענת שטיבלמן · תמונות: Wellcome Collection וויקישיתוף, נחלת הכלל",
+  "style": "film",
+  "colors": { "ink": "#16202b", "accent": "#fff0a0" },
+  "voice": "Aoede",
+  "music": "lively",
+  "musicVolume": 0.45,
+  "ready": ".ev-chain",
+  "sayTitle": "לפני אלפיים וארבע מאות שנה, מישהו אמר: מחלה היא לא עונש. ומשם, צעד אחר צעד, למדנו לקרוא את הגוף!",
+  "sayClose": "רפואה. חמישה עשר גילויים על מפה אחת, וכל אחד עם מקור.",
+  "scenes": [
+    { "insight": "קוס: מחלה היא טבע", "goto": "index.html#s=cardio&v=history&e=hippocrates", "say": "באי קוֹס, הִיפּוֹקְרָטֵס קבע: מחלה היא תופעה טבעית, ולא עונש של האלים.", "steps": [{ "hover": ".chain-row.on" }, { "wait": 600 }] },
+    { "insight": "פדובה, 1543: פותחים את הגוף", "goto": "index.html#s=cardio&v=history&e=vesalius", "say": "בְּפָּדוֹבָה, וֶזַלְיוּס ניתח בעצמו, צייר אטלס של גוף האדם, ותיקן את הטעויות של גָּלֵנוֹס.", "steps": [{ "hover": ".plate img" }, { "wait": 600 }] },
+    { "insight": "לונדון, 1628: הדם מסתובב", "goto": "index.html#s=cardio&v=history&e=harvey", "say": "הַארְוִוי חישב, והבין: הלב מזרים בשעה יותר דם ממה שהגוף יכול לייצר. הדם מסתובב במעגל!", "steps": [{ "hover": ".plate img" }, { "wait": 600 }] },
+    { "insight": "1796: החיסון הראשון", "goto": "index.html#s=cardio&v=history&e=jenner", "say": "גֶ'נֶר גילה שאבעבועות הבקר מגינות מפני אבעבועות שחורות. ככה נולד החיסון, וגם הקריקטורה הזו.", "steps": [{ "hover": ".plate img" }, { "wait": 600 }] },
+    { "insight": "1854: מפה אחת, משאבה אחת", "goto": "index.html#s=cardio&v=history&e=snow", "say": "גּ'וֹן סְנוֹאוּ סימן על מפה את מקרי הכולרה, ומצא משאבה אחת. הידית הוסרה, והאפידמיולוגיה נולדה.", "steps": [{ "hover": ".plate img" }, { "wait": 600 }] },
+    { "insight": "1928: עובש בצלחת", "goto": "index.html#s=cardio&v=history&e=fleming", "say": "פְלֶמִינְג שם לב לעובש בצלחת מעבדה. ממנו נולד הפניצילין, האנטיביוטיקה הראשונה.", "steps": [{ "hover": ".chain-row.on" }, { "wait": 600 }] },
+    { "insight": "1980: מחלה שנמחקה", "goto": "index.html#s=cardio&v=history&e=smallpox", "say": "ובשנת אלף תשע מאות ושמונים הוכרז: אבעבועות שחורות נמחקו מהעולם. המחלה הראשונה שהאנושות מחקה, בזכות חיסון.", "steps": [{ "hover": ".chain-row.on" }, { "wait": 600 }] },
+    { "insight": "רחובות: 38 טריליון חיידקים", "goto": "index.html#s=cardio&v=history&e=weizmann", "say": "וברחובות, במכון וַיְצְמָן, ספרו מחדש: בגוף חיים כשלושים ושמונה טריליון חיידקים, בערך כמספר התאים!", "steps": [{ "hover": ".chain-row.on" }, { "wait": 600 }] }
+  ]
+}

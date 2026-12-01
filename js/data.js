@@ -613,7 +613,7 @@ export const TIMELINE = [
     layer: 'known', text_he: 'אטלס אנטומי מנתיחה של **גוף האדם**, שתיקן טעויות של גלנוס. ההשראה של האפליקציה הזו.', evidence: 'גבוהה', source_id: 'vesalius-1543', system: 'skeletal' },
   { id: 'harvey', cc: 'gb', image: 'harvey-veins', year: 1628, year_he: '1628', person_he: 'הארווי', person_en: 'William Harvey', place_he: 'לונדון', place_en: 'London', lat: 51.51, lon: -0.13,
     layer: 'known', text_he: 'הדם **מסתובב במעגל**: הלב מזרים בשעה יותר דם ממה שהגוף יכול לייצר.', evidence: 'גבוהה', source_id: 'harvey-1628', system: 'cardio', deep: true },
-  { id: 'jenner', cc: 'gb', year: 1796, year_he: '1796', person_he: 'ג׳נר', person_en: 'Edward Jenner', place_he: 'ברקלי', place_en: 'Berkeley', lat: 51.69, lon: -2.46,
+  { id: 'jenner', cc: 'gb', image: 'hist-immune', year: 1796, year_he: '1796', person_he: 'ג׳נר', person_en: 'Edward Jenner', place_he: 'ברקלי', place_en: 'Berkeley', lat: 51.69, lon: -2.46,
     layer: 'known', text_he: 'החיסון הראשון: חשיפה ל**אבעבועות הבקר** הגנה מפני **אבעבועות שחורות**.', evidence: 'גבוהה', source_id: 'porter-1997', system: 'immune' },
   { id: 'semmelweis', cc: 'at', year: 1847, year_he: '1847', person_he: 'זמלווייס', person_en: 'Ignaz Semmelweis', place_he: 'וינה', place_en: 'Vienna', lat: 48.21, lon: 16.37,
     layer: 'known', text_he: '**שטיפת ידיים** של רופאים הורידה את התמותה מקדחת לידה. עמיתיו דחו אותו.', evidence: 'גבוהה', source_id: 'porter-1997', system: 'immune' },
