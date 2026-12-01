@@ -1,6 +1,7 @@
 // Timeline on a map: places of discovery, a numbered chain in time order, the current year large.
 // Root SVG is LTR (RTL pitfall); Hebrew and numbers live in separate <text> elements.
 import { MAP, LAND } from './map-data.js';
+import { DISEASES } from './data.js';
 
 export const project = (lon, lat) => [(lon - MAP.lon0) * MAP.k * MAP.c, (MAP.lat1 - lat) * MAP.k];
 
@@ -33,7 +34,8 @@ export function historySVG(events) {
   const marks = events.map((e, i) => {
     const [x, y] = pts[i];
     const [ox, oy] = offs[i];
-    return `<g class="evp" data-ev="${i}" role="button" tabindex="0" aria-label="${e.year_he}: ${e.person_he}, ${e.place_he}">
+    const sid = e.system || DISEASES.find((d) => d.id === e.disease)?.system || '';
+    return `<g class="evp" data-ev="${i}" data-sys="${sid}" role="button" tabindex="0" aria-label="${e.year_he}: ${e.person_he}, ${e.place_he}">
       <circle class="ev-hit" cx="${x}" cy="${y}" r="13"/>
       <circle class="ev-dot" cx="${x}" cy="${y}" r="4.5"/>
       <line class="ev-tick" x1="${x}" y1="${y}" x2="${x + ox}" y2="${y + oy}"/>
