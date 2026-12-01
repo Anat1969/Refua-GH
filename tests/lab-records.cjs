@@ -113,6 +113,10 @@ const ok = (name, cond) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${name}`); i
   ok('free T4 is marked below the printed range', (await page.locator('#t-ft4 .chip').innerText()).includes('מתחת לטווח'));
   ok('LDL is marked against the desired value the lab wrote', (await page.locator('#t-ldl .chip').innerText()).includes('הערך הרצוי'));
   ok('haemoglobin sits inside its range', (await page.locator('#t-hb .chip').innerText()).includes('בתוך הטווח'));
+  ok('traffic light: TSH and free T4 are red', await page.locator('#t-tsh.lt-red').count() === 1 && await page.locator('#t-ft4.lt-red').count() === 1);
+  ok('traffic light: LDL off the desired value is amber, haemoglobin is green', await page.locator('#t-ldl.lt-amber').count() === 1 && await page.locator('#t-hb.lt-green').count() === 1);
+  ok('traffic light: the headline counts 24 green, 4 amber, 2 red', (await page.locator('#board h2.lh').innerText()).replace(/\s+/g, ' ').includes('24 בירוק, 4 בצהוב, 2 באדום'));
+  ok('traffic light: red cards come first in their group', await page.locator('.bgroup[data-g="hormones"] .tcard').first().evaluate((e) => e.classList.contains('lt-red')));
   ok('a card with a range draws a gauge', (await page.locator('#t-hb svg.gauge').count()) === 1);
   ok('the questions come from the marked tests', (await page.locator('.bqs li').count()) === 5);
   const docs = await page.locator('.bdocs a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
