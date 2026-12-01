@@ -630,6 +630,9 @@ const SIZES = [[1920, 1080], [1440, 900], [1280, 720], [390, 844]];
     await cp.route('**/ai-menu.js', (r) => r.fulfill({ body: AIMENU, contentType: 'text/javascript' }));
     if (fs.existsSync(CR_JS)) await cp.route('**/creations.js', (r) => r.fulfill({ path: CR_JS, contentType: 'text/javascript' }));
     await cp.goto(BASE + '#s=cardio');
+    // The cloud is mocked before the page opens: the articles view loads the library on entry (01.12.2026).
+    await cp.route(/refua_outputs\?/, (r) => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '[]' }));
+    await cp.route(/rpc\/refua_add_output/, (r) => { const pb = JSON.parse(r.request().postData()).p; r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ id: 'u-test-1', ...pb, derived_from: pb.derivedFrom || null, created_at: new Date().toISOString() }) }); });
     await cp.waitForSelector('[data-view="creations"]');
     await cp.click('[data-view="creations"]');
     await cp.click('[data-crv="boards"]');
@@ -654,8 +657,6 @@ const SIZES = [[1920, 1080], [1440, 900], [1280, 720], [390, 844]];
     await cp.screenshot({ path: path.join(SHOTS, `creations-${tg}.png`) });
     // Four outputs, created inside the app (Anat, 25.11.2026): one click builds a whole A4 sheet from the atlas, it is saved
     // to the cloud (RPC mocked here), and from the library it is downloaded, printed and shared. No prompt, no link to Claude.
-    await cp.route(/refua_outputs\?/, (r) => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '[]' }));
-    await cp.route(/rpc\/refua_add_output/, (r) => { const pb = JSON.parse(r.request().postData()).p; r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ id: 'u-test-1', ...pb, derived_from: pb.derivedFrom || null, created_at: new Date().toISOString() }) }); });
     await cp.click('[data-crv="outputs"]');
     await cp.waitForSelector('.outputs .forge');
     const od = await cp.evaluate(async () => {

@@ -1,3 +1,4 @@
+import { sysIcon, injectTopicStyles } from './topics.js';
 import { SYSTEMS, SOURCES, LAYERS, EMERGENCY, REDLIST, REDLIST_ACTION, KEYWORDS, EMERGENCY_NUMBERS, PROFILE_ITEMS, DEEP, DISEASES, GROUPS, TIMELINE, TRADITIONS, HOME, NUTRITION_APP, nutritionHref, nutritionFoodHref, IMAGES, WONDERS, COUNTRIES, FLAG_URL, ANATOMY3D, DISEASE3D } from './data.js';
 import { historySVG, setEvent } from './history.js';
 import { CASES, casesFor } from './case.js';
@@ -12,10 +13,15 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 // ---------- Rich text: **bold**, ==insight==, numbers, (Latin) ----------
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// Systematic emphasis (Anat, 01.12.2026: "באופן שיטתי ואחיד יהיה בולט העיקר"): a number with its unit is bold,
+// and a sentence that carries no emphasis of its own gets its lead term (the words before a colon) in bold.
+const UNITS = 'מיליארד|מיליון|טריליון|אלף|ליטר|ליטרים|גרם|ק״ג|מ״מ|ס״מ|שנה|שנים|ימים|שעות|דקות|שניות|פעמים|תאים|עצמות|מקרים|חיים|גילויים|מערכות|מחלות|לפנה״ס';
 export function rich(t) {
+  if (!/\*\*|==/.test(t)) t = t.replace(/^([^:.]{2,32}):\s/, '**$1:** ');
   let h = esc(t);
   h = h.replace(/\(([A-Za-z][^)]*)\)/g, '<span class="latin" dir="ltr">$1</span>');
   h = h.replace(/(\d[\d.,%-]*\d%?|\d%?)/g, '<span class="num">$1</span>');
+  h = h.replace(new RegExp(`(<span class="num">[^<]+</span>)(\\s(?:${UNITS}))(?![א-ת])`, 'g'), '<b class="qty">$1$2</b>');
   h = h.replace(/==(.+?)==/g, '<mark>$1</mark>');
   h = h.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
   return h;
@@ -123,7 +129,7 @@ function systemView(s, l) {
   <header class="panel-head">
     <div>
       <p class="label">גיליון ${i + 1} מתוך ${SYSTEMS.length}</p>
-      <h2 id="sys-title">${s.name_he}</h2>
+      <h2 id="sys-title" class="sys-title" data-sys="${s.id}">${sysIcon(s.id, 30)}${s.name_he}</h2>
       <p class="latin-line" dir="ltr">${s.name_en}</p>
     </div>
     <div class="ops" role="group" aria-label="מעבר בין מערכות">
@@ -336,13 +342,13 @@ function systemFilter(f) {
     <button class="chip" data-f="" aria-pressed="${!f}">הכול <span class="num">${DISEASES.length}</span></button>
     ${Object.entries(GROUPS).map(([gid, g]) => `<button class="chip chip-group" data-f="${gid}" aria-pressed="${f === gid}">${g.name_he} <span class="num">${g.ids.length}</span></button>`).join('')}
     <span class="filter-sep" aria-hidden="true"></span>
-    ${SYSTEMS.map((s) => `<button class="chip" data-f="${s.id}" aria-pressed="${f === s.id}">${s.name_he} <span class="num">${diseasesIn(s.id).length}</span></button>`).join('')}
+    ${SYSTEMS.map((s) => `<button class="chip chip-sys" data-f="${s.id}" aria-pressed="${f === s.id}">${sysIcon(s.id, 15)}${s.name_he} <span class="num">${diseasesIn(s.id).length}</span></button>`).join('')}
   </div>`;
 }
 
 function dzTile(d) {
-  return `<li><button class="dz-tile press" data-open-dz="${d.id}">
-    <b>${d.name_he}</b><span class="dz-in">${rich(d.insight.replace(/==/g, ''))}</span>
+  return `<li><button class="dz-tile press" data-open-dz="${d.id}" data-sys="${d.system}">
+    <b>${sysIcon(d.system, 16)}${d.name_he}</b><span class="dz-in">${rich(d.insight.replace(/==/g, ''))}</span>
     <span class="lms" aria-label="שכבות: ${['known', 'said', 'believed'].filter((l) => d.items.some((i) => i.layer === l)).map((l) => LAYERS[l].he).join(', ')}">${layerMarks(d)}</span>
     ${d.action.urgency === 'emergency' ? '<span class="dz-urgent">סימן חירום</span>' : ''}
     ${groupOf(d.id) ? `<span class="dz-tag">${GROUPS[groupOf(d.id)].name_he}</span>` : ''}
@@ -445,7 +451,7 @@ function diseaseView(id, f, l) {
   <header class="panel-head">
     <div>
       <button class="label linkish-label" data-pick="${d.system}">תיק חקירה: ${sysName(d.system)}</button>
-      <h2 id="sys-title">${d.name_he}</h2>
+      <h2 id="sys-title" class="sys-title" data-sys="${d.system}">${sysIcon(d.system, 28)}${d.name_he}</h2>
       <p class="latin-line" dir="ltr">${d.name_en}</p>
     </div>
     <div class="ops" role="group" aria-label="מעבר בין מחלות">
@@ -578,7 +584,7 @@ function homeView() {
       ${im ? `<img src="${im.src}" alt="" loading="lazy">` : `<img class="sheet" src="data:image/svg+xml,${encodeURIComponent(sheetSVG(x.id, 360, CROP[x.id]))}" alt="">`}
       <span class="wt-big">${esc(w.big)}</span><span class="wt-unit">${esc(w.unit_he)}</span>
       <span class="wt-line">${esc(w.line_he)}</span>
-      <span class="wt-sys">${x.short_he || x.name_he}</span>
+      <span class="wt-sys">${sysIcon(x.id, 14)}${x.short_he || x.name_he}</span>
     </button></li>`;
   }).join('')}</ul>
   <section class="block" aria-labelledby="h-lines">
@@ -646,9 +652,24 @@ function historyView(ei, h) {
 }
 // The story of the discoveries, a film of a minute and a half (Anat, 01.12.2026). Folded, so the timeline stays first.
 const MEDIA = 'https://ktqmwpbzcnzkhjskqisy.supabase.co/storage/v1/object/public/aoa-media/app-1793620800000';
-const FILM_DISCOVERIES = `<details class="film"><summary><span class="film-play" aria-hidden="true"></span><b>סרטון: סיפור הגילויים</b><span>דקה וחצי, מקוס ועד רחובות</span></summary>
-  <video controls preload="none" playsinline poster="${MEDIA}/film-discoveries-poster-1796150750000.jpg" src="${MEDIA}/film-discoveries-1796150750000.mp4" aria-label="סרטון: סיפור הגילויים"></video>
-  <p class="imeta">קריינות Gemini, קול Aoede. מוזיקה מורכבת בקוד. תמונות: Wellcome Collection וויקישיתוף, נחלת הכלל.</p></details>`;
+const FILM_DISCOVERIES = `<button class="film-open" data-film-open><span class="film-play" aria-hidden="true"></span><b>סרטון: סיפור הגילויים</b><span>דקה וחצי, מקוס ועד רחובות. נפתח במסך מוגדל</span></button>`;
+// The film opens over the whole screen (Anat, 01.12.2026: "שניתן לפתוח אותו משם כמסך מוגדל"). Esc, the X or the backdrop close it.
+function openFilm() {
+  let d = document.getElementById('film-dlg');
+  if (!d) {
+    d = document.createElement('dialog'); d.id = 'film-dlg'; d.className = 'film-dlg'; d.setAttribute('dir', 'rtl'); d.setAttribute('aria-label', 'סרטון: סיפור הגילויים');
+    d.innerHTML = `<div class="film-box"><header><b>סיפור הגילויים</b><span>מקוס ועד רחובות, דקה וחצי</span><button class="film-x" aria-label="סגירה">${ico.close || '×'}</button></header>
+      <video controls playsinline poster="${MEDIA}/film-discoveries-poster-1796150750000.jpg" src="${MEDIA}/film-discoveries-1796150750000.mp4"></video>
+      <p class="imeta">קריינות Gemini, קול Aoede. מוזיקה מורכבת בקוד. תמונות: Wellcome Collection וויקישיתוף, נחלת הכלל.</p></div>`;
+    document.body.append(d);
+    d.querySelector('.film-x').addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    d.addEventListener('close', () => d.querySelector('video').pause());
+  }
+  d.showModal();
+  d.querySelector('video').play().catch(() => {});
+}
+document.addEventListener('click', (e) => { if (e.target.closest('[data-film-open]')) openFilm(); });
 
 const TABS = [['process', 'תהליך'], ['organs', 'איברים'], ['diseases', 'מחלות']];
 function deepView(s, t, k, d) {
@@ -1001,6 +1022,7 @@ function stepDisease(dir) {
 
 // ---------- Boot ----------
 function boot() {
+  injectTopicStyles();
   $('#figure').innerHTML = bodySVG(SYSTEMS);
   $('#layers-legend').innerHTML = Object.entries(LAYERS)
     .map(([k, L]) => `<li class="l-${k}"><span class="swatch" aria-hidden="true"></span><b>${L.he}</b><span>${L.def}</span></li>`)
