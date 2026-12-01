@@ -208,7 +208,8 @@ for (const s of SYSTEMS) {
 for (const [id, im] of Object.entries(IMAGES)) {
   const f = new URL('../' + im.src, import.meta.url);
   if (!existsSync(f) || statSync(f).size < 10000) err(`image ${id}: file ${im.src} missing or broken`);
-  if (!/^https:\/\/commons\.wikimedia\.org\//.test(im.page) || !(im.year < 1900)) err(`image ${id}: needs a Commons page and a public-domain year`);
+  // Commons, or Wellcome Collection works marked public domain (01.12.2026).
+  if (!/^https:\/\/(commons\.wikimedia\.org|wellcomecollection\.org\/works)\//.test(im.page) || !(im.year < 1900)) err(`image ${id}: needs a Commons or Wellcome page and a public-domain year`);
 }
 for (const e of TIMELINE) {
   if (e.cc && !COUNTRIES[e.cc]) err(`timeline ${e.id}: unknown country ${e.cc}`);
