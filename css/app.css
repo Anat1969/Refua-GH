@@ -858,7 +858,8 @@ body.is-cover .frame-main, body.is-cover .panel, body.is-cover .intro-page { dis
 .lv-interpretation { color: var(--said); border-color: var(--said); background: #f2f6ee; }
 .lv-hypothesis { color: var(--believed); border-color: var(--believed); background: var(--mist); }
 .lv-imagination { color: var(--ink); border-color: var(--ink); border-style: dashed; background: transparent; }
-.chain-head, .chain-row { display: grid; grid-template-columns: 130px repeat(4, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+/* Scoped to the outputs library: unscoped, it turned every chain-row in the app into a five-column grid, and the history list overlapped. */
+.chain-head, div.chain-row { display: grid; grid-template-columns: 130px repeat(4, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
 .chains { display: grid; gap: 10px; }
 .chain-name { align-self: center; }
 .out-card { display: grid; gap: 4px; align-content: start; padding: 12px 14px; text-decoration: none; color: var(--ink); background: var(--mist); position: relative; }
@@ -893,7 +894,7 @@ body.is-cover .frame-main, body.is-cover .panel, body.is-cover .intro-page { dis
 mark.ins { background: var(--marker); color: inherit; padding: 0 2px; }
 @media (max-width: 760px) {
   .chain-head { display: none; }
-  .chain-row { grid-template-columns: minmax(0, 1fr); }
+  div.chain-row { grid-template-columns: minmax(0, 1fr); }
   .out-doc { padding: 16px; } .out-title { font-size: 23px; }
 }
 /* seven tabs since the opening page joined the bar: one row on a laptop */
@@ -976,3 +977,11 @@ body.is-home .wt-big { overflow-wrap: anywhere; }
 .page-roles .role em { font-style: normal; font-size: 12px; font-weight: 600; position: absolute; top: 12px; inset-inline-end: 10px; }
 .page-roles .path { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 @media (max-width: 760px) { .page-roles .path { grid-template-columns: repeat(2, minmax(0, 1fr)); } .page-roles .path li + li::before { display: none; } }
+/* The discoveries film, folded above the timeline. */
+.film { margin: var(--s2) 0; }
+.film > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr; gap: 0 10px; align-items: center; padding: 10px 12px; background: var(--ink); color: #fff; box-shadow: inset 0 -2px 0 rgba(0,0,0,.35), 0 3px 9px rgba(22,32,43,.28); }
+.film > summary::-webkit-details-marker { display: none; }
+.film > summary b { font-size: 16px; }
+.film > summary span:last-child { grid-column: 2; font-size: 13px; color: rgba(255,255,255,.75); }
+.film-play { grid-row: 1 / span 2; width: 0; height: 0; border-block: 9px solid transparent; border-inline-end: 15px solid var(--marker); }
+.film video { width: 100%; display: block; margin-top: 8px; background: #000; aspect-ratio: 16 / 10; }

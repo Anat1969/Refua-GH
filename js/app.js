@@ -640,9 +640,15 @@ function historyView(ei, h) {
     ${closeBtn}
   </header>
   <p class="insight">${rich(h === 'traditions' ? '==המסורות שאלו את אותן שאלות. הראיות שינו את התשובות.==' : '==מאיזון ליחות לחיידק: מסע של 2,400 שנה, מעיר לעיר.==')}</p>
+  ${h === 'traditions' ? '' : FILM_DISCOVERIES}
   ${tabs}
   ${body}`;
 }
+// The story of the discoveries, a film of a minute and a half (Anat, 01.12.2026). Folded, so the timeline stays first.
+const MEDIA = 'https://ktqmwpbzcnzkhjskqisy.supabase.co/storage/v1/object/public/aoa-media/app-1793620800000';
+const FILM_DISCOVERIES = `<details class="film"><summary><span class="film-play" aria-hidden="true"></span><b>סרטון: סיפור הגילויים</b><span>דקה וחצי, מקוס ועד רחובות</span></summary>
+  <video controls preload="none" playsinline poster="${MEDIA}/film-discoveries-poster-1796150750000.jpg" src="${MEDIA}/film-discoveries-1796150750000.mp4" aria-label="סרטון: סיפור הגילויים"></video>
+  <p class="imeta">קריינות Gemini, קול Aoede. מוזיקה מורכבת בקוד. תמונות: Wellcome Collection וויקישיתוף, נחלת הכלל.</p></details>`;
 
 const TABS = [['process', 'תהליך'], ['organs', 'איברים'], ['diseases', 'מחלות']];
 function deepView(s, t, k, d) {
