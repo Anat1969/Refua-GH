@@ -5,6 +5,9 @@
 import { SYSTEMS, DISEASES, TIMELINE, SOURCES } from './data.js';
 import { forge, TOPICS, topicName, NEXT } from './forge.js';
 import { loadOutputs, addOutput, flushPending } from './cloud.js';
+import { sysIcon } from './topics.js';
+// The system an output is about, for its colour and icon in the library (Anat, 01.12.2026).
+const sysOf = (topic = '') => (topic.startsWith('s:') ? topic.slice(2) : DISEASES.find((d) => `d:${d.id}` === topic)?.system || '');
 
 export const KINDS = [
   { id: 'story', name: 'כתבה', mechanism: 'תחקיר', purpose: 'להנגיש ידע בסיפור שמעורר סקרנות.', reader: 'קוראת סקרנית, 5 דקות',
@@ -304,7 +307,7 @@ function docView(o) {
 }
 
 function library(sel) {
-  const card = (x) => `<a class="out-card press${sel && sel.id === x.id ? ' is-on' : ''}" href="#v=creations&o=${x.id}" data-card="${esc(x.id)}" aria-current="${!!(sel && sel.id === x.id)}"><span class="genre">${kindById[x.kind].name}</span><b>${esc(x.title)}</b><span class="oc-lead">${esc(topicName(x.topic) || '')}${x.local ? ' · ממתין לרשת' : ''}</span></a>`;
+  const card = (x) => `<a class="out-card press${sel && sel.id === x.id ? ' is-on' : ''}" href="#v=creations&o=${x.id}" data-card="${esc(x.id)}" data-sys="${sysOf(x.topic)}" aria-current="${!!(sel && sel.id === x.id)}"><span class="genre">${sysIcon(sysOf(x.topic), 16)}${kindById[x.kind].name}</span><b>${esc(x.title)}</b><span class="oc-lead">${esc(topicName(x.topic) || '')}${x.local ? ' · ממתין לרשת' : ''}</span></a>`;
   return `<section class="lib" aria-label="ספריית התוצרים">
     <h2 class="forge-h">הספרייה <span class="num">${state.saved.length}</span></h2>
     ${state.saved.length ? `<div class="lib-grid">${state.saved.map(card).join('')}</div>` : `<p class="out-hint">${state.loaded ? 'עוד אין כאן תוצרים. יצירה בלחיצה למעלה מוסיפה את הראשון.' : 'טוען את הספרייה...'}</p>`}
