@@ -215,6 +215,9 @@ function sourcesView() {
     <div class="ops"><button class="icon press" data-close title="חזרה למערכת" aria-label="חזרה למערכת">${ico.close}</button></div>
   </header>
   <p class="insight">${rich('==אין עובדה בלי מקור, ואין מקור בלי עוצמת ראיה.==')}</p>
+  <section class="sys-legend" aria-labelledby="h-sys-legend"><h3 id="h-sys-legend" class="label">מקרא: תשע מערכות, תשעה צבעים</h3>
+    <p class="note-line">אותו צבע ואותו אייקון בכל מקום: במפת הגוף, במחלות, בבדיקות, בכתבות ובמפת הגילויים. הרמזור של הבדיקות הוא נקודה עגולה, והמערכת היא פס.</p>
+    <ul>${SYSTEMS.map((x) => `<li><button class="sys-key press-soft" data-sys="${x.id}" data-pick="${x.id}">${sysIcon(x.id, 18)}<b>${x.name_he}</b></button></li>`).join('')}</ul></section>
   <ul class="sources">${rows}</ul>`;
 }
 

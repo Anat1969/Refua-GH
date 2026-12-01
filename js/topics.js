@@ -15,7 +15,7 @@ const P = {
 export const SYS_STYLE = {
   nervous: { c: '#6a4c93', icon: 'brain' },
   respiratory: { c: '#2a7ab0', icon: 'lungs' },
-  cardio: { c: '#b3261e', icon: 'heart' },
+  cardio: { c: '#7d1d2c', icon: 'heart' }, // a deep bordeaux, so the bright red stays the traffic light's alone
   digestive: { c: '#b7791f', icon: 'gut' },
   skeletal: { c: '#6b5d4f', icon: 'bone' },
   immune: { c: '#2f7d4a', icon: 'shield' },

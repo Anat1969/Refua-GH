@@ -1023,3 +1023,8 @@ p.insight:not(:has(mark)) { background: linear-gradient(transparent 38%, var(--m
 .evp[data-sys]:not([data-sys=""]) .ev-n { fill: var(--sc); font-weight: 700; }
 .evp.on[data-sys]:not([data-sys=""]) .ev-dot, .evp.on[data-sys]:not([data-sys=""]) .ev-badge { fill: var(--sc); stroke: var(--sc); }
 .evp.on[data-sys]:not([data-sys=""]) .ev-n { fill: #fff; }
+/* The legend of the nine systems, on the sources page (Anat, 01.12.2026). */
+.sys-legend { margin: var(--s3) 0; }
+.sys-legend ul { list-style: none; padding: 0; margin: var(--s2) 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.sys-key { width: 100%; font: inherit; border: 0; cursor: pointer; text-align: right; display: flex; align-items: center; gap: 4px; padding: 7px 10px; border-inline-start: 5px solid var(--sc) !important; }
+.sys-key b { color: var(--sc); font-size: 14.5px; }
