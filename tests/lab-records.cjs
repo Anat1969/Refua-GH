@@ -102,28 +102,32 @@ const ok = (name, cond) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${name}`); i
   ok('nothing was sent from the page', sent.length === 0);
   ok('the address carries no values', !/\d/.test(new URL(page.url()).hash));
 
-  // The saved report of the example case, as a board (01.12.2026)
+  // The saved report of the example case: a summary screen, and one screen per network (01.12.2026)
   const dtb = page.locator('.dtb[data-r="2026-11-29"]');
   ok('the saved report has a button with its date', (await dtb.innerText()).includes('29.11.2026'));
   await dtb.click();
-  ok('the board opens, and the file view steps aside', await page.locator('#board').isVisible() && !(await page.locator('.focus').isVisible()));
-  ok('every test of the report has a card (36, the five shares in one bar)', (await page.locator('.tcard').count()) === 31 && (await page.locator('.mix').count()) === 1);
+  ok('the board opens on its summary, and the file view steps aside', await page.locator('#board').isVisible() && !(await page.locator('.focus').isVisible()) && (await page.locator('.btab[aria-pressed="true"]').innerText()).includes('סיכום'));
   ok('the address names the report date only', new URL(page.url()).hash === '#r=2026-11-29');
-  ok('TSH is marked above the printed range', (await page.locator('#t-tsh .chip').innerText()).includes('מעל הטווח'));
-  ok('free T4 is marked below the printed range', (await page.locator('#t-ft4 .chip').innerText()).includes('מתחת לטווח'));
-  ok('LDL is marked against the desired value the lab wrote', (await page.locator('#t-ldl .chip').innerText()).includes('הערך הרצוי'));
-  ok('haemoglobin sits inside its range', (await page.locator('#t-hb .chip').innerText()).includes('בתוך הטווח'));
-  ok('traffic light: TSH and free T4 are red', await page.locator('#t-tsh.lt-red').count() === 1 && await page.locator('#t-ft4.lt-red').count() === 1);
-  ok('traffic light: LDL off the desired value is amber, haemoglobin is green', await page.locator('#t-ldl.lt-amber').count() === 1 && await page.locator('#t-hb.lt-green').count() === 1);
   ok('traffic light: the headline counts 24 green, 4 amber, 2 red', (await page.locator('#board h2.lh').innerText()).replace(/\s+/g, ' ').includes('24 בירוק, 4 בצהוב, 2 באדום'));
-  ok('traffic light: red cards come first in their group', await page.locator('.bgroup[data-g="hormones"] .tcard').first().evaluate((e) => e.classList.contains('lt-red')));
-  ok('a card with a range draws a gauge', (await page.locator('#t-hb svg.gauge').count()) === 1);
-  ok('the questions come from the marked tests', (await page.locator('.bqs li').count()) === 5);
-  const docs = await page.locator('.bdocs a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-  ok('three source documents open from the board', docs.length === 3);
-  for (const d of docs) { const r = await page.request.get(`${BASE}/${d}`); ok(`source document ${d} is served`, r.ok()); }
+  ok('the summary shows only what to check first: 6 cards, red first', (await page.locator('.wcard').count()) === 6 && (await page.locator('.wcard').first().getAttribute('data-x')) === 'tsh');
+  ok('one tile and one tab for each network of the report', (await page.locator('.ttile').count()) === 6 && (await page.locator('.btab').count()) === 7);
+  ok('three source documents sit in the reading frame', (await page.locator('#bside a').count()) === 3);
+  for (const d of await page.locator('#bside a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) { const r = await page.request.get(`${BASE}/${d}`); ok(`source document ${d} is served`, r.ok()); }
+  ok('the questions come from red and amber tests', (await page.locator('#bside .qs li').count()) === 7);
+  await page.locator('.wcard[data-x="tsh"]').click();
+  ok('a card on the summary opens its network, with that test open', new URL(page.url()).hash.includes('t=hormones') && (await page.locator('.tdetail h4').innerText()).includes('TSH'));
+  ok('traffic light: TSH and free T4 are red', await page.locator('.tdetail .tcard.lt-red').count() === 1 && (await page.locator('.trow[data-x="ft4"] .dot').getAttribute('style')).includes('#b3261e'));
+  ok('the pager names where it goes', (await page.locator('.bpager').innerText()).includes('6/6'));
+  await page.locator('.btab[data-t="fats"]').click();
+  ok('the topic opens on its worst test first', (await page.locator('.trow').first().getAttribute('data-x')) !== 'hdl' && (await page.locator('.trow[aria-pressed="true"]').count()) === 1);
+  ok('traffic light: LDL off the desired value is amber', await page.locator('.trow[data-x="ldl"] .dot').evaluate((e) => e.getAttribute('style').includes('#d89a00')));
+  await page.locator('.trow[data-x="hdl"]').click();
+  ok('a row opens its explanation beside the list', (await page.locator('.tdetail h4').innerText()).includes('HDL') && (await page.locator('.tdetail .fix').count()) === 1);
+  await page.locator('.btab[data-t="defense"]').click();
+  ok('the five shares of the white cells are one bar', (await page.locator('.mix').count()) === 1);
   await page.locator('#toFile').click();
   ok('the report goes into the file for tracking', await page.locator('#dates .dt[data-date="2026-11-29"]').count() === 1 && !(await page.locator('#board').isVisible()));
+  ok('traffic light in the file: TSH row is red', (await page.locator('.row[data-id="tsh"]').getAttribute('style')).includes('#b3261e'));
   await page.evaluate(() => localStorage.clear());
 
   // Phone

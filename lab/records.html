@@ -239,7 +239,7 @@ body.board-on .panel .mine, body.board-on .glance, body.board-on .dates, body.bo
 .tmore .moves li { background: #fff; font-size: 13.5px; }
 .tmore .fix { background: #fff; }
 .tmore .fsrc, .tnote { font-size: 12.5px; color: var(--graphite); margin: 0; }
-body:not(.l2):not(.l3) .board .tline, body:not(.l3) .board .tmore { display: none; }
+body.board-on .levels, body.board-on .panel > section { display: none !important; }
 .mix { background: #fff; padding: 12px 14px; margin-top: 12px; }
 .mix h4 { margin: 0 0 4px; font-family: var(--display); font-size: 20px; }
 .mix p { margin: 6px 0 0; font-size: 14px; color: var(--graphite); line-height: 1.5; }
@@ -266,6 +266,49 @@ body:not(.l2):not(.l3) .board .tline, body:not(.l3) .board .tmore { display: non
 .gl-lights { margin-inline-start: 8px; white-space: nowrap; }
 .gl-lights .n { margin-inline-end: 6px; }
 
+/* Board screens: tabs, pager, summary, topic list + detail */
+.btabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 6px; }
+.btab { font: inherit; border: 0; cursor: pointer; background: var(--btn, #eceef1); padding: 8px 10px; display: grid; gap: 4px; text-align: right; }
+.btab b { font-size: 15px; }
+.btab span { min-height: 10px; line-height: 0; }
+.btab[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.dot.sm { width: 9px; height: 9px; margin-inline-end: 3px; }
+.bpager { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; font-size: 14px; color: var(--graphite); }
+.bbody { margin-top: 16px; }
+.bbody > .k { font-size: 12.5px; color: var(--graphite); }
+.bbody h2.lh { margin: 4px 0 6px; font-family: var(--display); font-weight: 900; font-size: clamp(30px, 3vw, 44px); line-height: 1.08; }
+.bsub { margin: 22px 0 10px; font-family: var(--display); font-size: 22px; font-weight: 900; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
+.watch { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.wcard { font: inherit; border: 0; cursor: pointer; text-align: right; background: linear-gradient(to left, var(--lt-soft), #fff 70%); border-inline-start: 6px solid var(--lt); padding: 10px 12px; display: grid; gap: 2px; box-shadow: 0 2px 10px rgba(22,32,43,.08); }
+.wcard .wn { font-weight: 600; font-size: 15px; }
+.wcard b { font-size: 28px; font-weight: 500; color: var(--lt); line-height: 1.1; }
+.wcard small { font-size: 12.5px; color: var(--graphite); }
+.ttiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.ttile { font: inherit; border: 0; cursor: pointer; text-align: right; background: var(--plate); padding: 12px 14px; display: grid; gap: 4px; box-shadow: 0 1px 0 var(--hair), 0 2px 8px rgba(22,32,43,.06); }
+.ttile b { font-family: var(--display); font-size: 21px; }
+.ttile small { font-size: 12.5px; color: var(--graphite); }
+.ttile em { font-style: normal; font-size: 13px; }
+.thead h2 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(28px, 2.6vw, 38px); }
+.thead p { margin: 4px 0 0; font-size: 15px; color: var(--graphite); }
+.tsplit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; margin-top: 14px; align-items: start; }
+.tlist { display: grid; gap: 6px; }
+.tlist .mix { margin: 0 0 6px; }
+.trow { font: inherit; border: 0; cursor: pointer; text-align: right; background: #fff; padding: 8px 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; border-inline-start: 5px solid var(--lt); box-shadow: 0 1px 0 var(--hair), 0 2px 6px rgba(22,32,43,.06); }
+.trow .tn { font-weight: 600; font-size: 15px; }
+.trow .tv { direction: ltr; white-space: nowrap; }
+.trow .tv b { font-size: 18px; font-weight: 500; }
+.trow .tv small { font-size: 11.5px; color: var(--graphite); margin-inline-start: 4px; }
+.trow .gauge.mini, .trow .nog { grid-column: 1 / -1; }
+.gauge.mini { max-height: 34px; }
+.nog { font-size: 12px; color: var(--graphite); }
+.trow[aria-pressed="true"] { background: var(--plate); box-shadow: inset 0 0 0 2px var(--ink); }
+body.board-on .head p { display: none; }
+.tdetail { position: sticky; top: calc(var(--tb-h, 56px) + 10px); }
+.dir { font-size: 12.5px; padding: 1px 7px; background: var(--mist); }
+.dir-toward { background: #e3f1e6; } .dir-away { background: #f8e1df; }
+.bside { display: flex; flex-direction: column; gap: 18px; }
+.bside .qs { margin-bottom: 8px; }
+
 @media (max-width: 999px) {
   .lab { grid-template-columns: minmax(0, 1fr); }
   .lab > .main, .lab > .panel { grid-column: 1; grid-row: auto; }
@@ -274,6 +317,9 @@ body:not(.l2):not(.l3) .board .tline, body:not(.l3) .board .tmore { display: non
   .plates { columns: 1; }
   .bhead { grid-template-columns: minmax(0, 1fr); }
   .cards { grid-template-columns: minmax(0, 1fr); }
+  .tsplit { grid-template-columns: minmax(0, 1fr); }
+  .tdetail { position: static; }
+  .btabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bglance { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .focus { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .stage3d { min-height: 380px; order: -1; }
@@ -347,6 +393,7 @@ body:not(.l2):not(.l3) .board .tline, body:not(.l3) .board .tmore { display: non
       </details>
     </section>
 
+    <div class="bside" id="bside" hidden></div>
     <section class="mine">
       <h3>לשאול את הרופא</h3>
       <p class="note">סמני <b>?</b> ליד בדיקה, והשאלה נכנסת לכאן. בדיקה שהמעבדה סימנה, או שהשתנתה בין בדיקות, נכנסת לבד.</p>
@@ -720,13 +767,24 @@ function row(t) {
   const moved = auto === 'השתנה' ? (p.v > s[s.length - 2].v ? 'עלה' : 'ירד') : ''; const on = file.ask?.[t.id] ?? !!auto;
   const src = LAB_SOURCES[t.src];
   const hist = s.map((x) => `<span class="n">${fmtDate(x.date)}: ${fmtV(x.v)}</span>`).join(' · ');
-  return `<div class="row" data-id="${t.id}">
+  const lv = asLight(p); const pr = s.length > 1 ? asLight(s[s.length - 2]) : null;
+  const dr = pr && lv.lo != null && pr.lo != null ? direction(pr, lv) : '';
+  return `<div class="row" data-id="${t.id}" style="border-inline-start:5px solid ${LIGHT[light(lv)].c};padding-inline-start:8px">
     <div class="nm">${esc(t.he)}${t.he === t.alias[0] || t.alias[0].startsWith(t.he + ' ') ? '' : `<span class="code" dir="ltr">${esc(t.alias[0])}</span>`}${p.flag ? `<span class="flag" title="סימון של המעבדה">${esc(p.flag)}</span>` : ''}</div>
-    <div class="val">${moved ? `<span class="mv">${moved}</span>` : ''}${spark(s)}<b class="n">${fmtV(p.v)}</b><small class="n">${esc(p.unit || '')}</small></div>
+    <div class="val">${dr ? `<span class="dir dir-${dr}">${DIR[dr]}</span>` : moved ? `<span class="mv">${moved}</span>` : ''}${dot(light(lv))}${spark(s)}<b class="n">${fmtV(p.v)}</b><small class="n">${esc(p.unit || '')}</small></div>
     <button class="ask" data-id="${t.id}" aria-pressed="${on}" title="${on ? 'ברשימת השאלות' : 'הוספה לשאלות לרופא'}" aria-label="שאלה לרופא על ${esc(t.he)}">?</button>
     <p class="what">${esc(t.what)}${p.range ? ` <span class="rng">בלשון הדוח: <span class="n">${esc(p.range)}</span></span>` : ''}</p>
     <p class="deep"><span>${hist}</span><a href="${src.url}" target="_blank" rel="noopener" dir="ltr">${esc(src.title)}, ${src.year}</a></p>
   </div>`;
+}
+
+// A stored value back into the lab's own numbers, for the traffic light: the printed range, the desired value, or the lab's flag.
+function asLight(p) {
+  const m = String(p.range || '').match(/(-?\d+(?:\.\d+)?)\s*-\s*(-?\d+(?:\.\d+)?)/);
+  if (m) return { v: p.v, lo: parseFloat(m[1]), hi: parseFloat(m[2]) };
+  if (p.want) return { v: p.v, want: p.want };
+  if (p.flag) return { v: p.v, lo: p.flag.startsWith('L') ? p.v + 1 : -Infinity, hi: p.flag.startsWith('H') ? p.v - 1 : Infinity };
+  return { v: p.v };
 }
 
 function qText(id) {
@@ -906,7 +964,7 @@ function tcard(id, x, date) {
   const lt = light(x);
   return `<article class="tcard lt-${lt}" id="t-${id}" style="--lt:${LIGHT[lt].c};--lt-soft:${LIGHT[lt].soft}">
     <div class="ttop"><h4>${esc(t.he)}${t.he === t.alias[0] ? '' : `<span class="code" dir="ltr">${esc(t.alias[0])}</span>`}</h4><span class="chip">${dot(lt)}${lightText(x)}</span></div>
-    <div class="tval"><b>${fmtV(x.v)}</b><small>${esc(x.unit)}</small>${rangeHe(x) ? `<span>${x.want ? 'רצוי' : 'טווח'}: ${rangeHe(x)}</span>` : ''}${x.lo != null && x.v > x.hi * 1.5 ? `<span><mark>פי ${num((x.v / x.hi).toFixed(1))} מהגבול העליון</mark>, מעבר לקצה הסקאלה</span>` : ''}${pv ? `<span>· קודם ${num(pv.v)} (${num(fmtDate(pv.date))})</span>` : ''}</div>
+    <div class="tval"><b>${fmtV(x.v)}</b><small>${esc(x.unit)}</small>${rangeHe(x) ? `<span>${x.want ? 'רצוי' : 'טווח'}: ${rangeHe(x)}</span>` : ''}${x.lo != null && x.v > x.hi * 1.5 ? `<span><mark>פי ${num((x.v / x.hi).toFixed(1))} מהגבול העליון</mark>, מעבר לקצה הסקאלה</span>` : ''}${pv ? `<span>· קודם ${num(pv.v)} (${num(fmtDate(pv.date))})</span><span class="dir dir-${direction(pv, x)}">${DIR[direction(pv, x)] || ''}</span>` : ''}</div>
     ${gauge(x)}
     <p class="tline"><b>מה היא בודקת:</b> ${esc(t.what)}</p>
     <p class="tline"><b>על מה זה משפיע:</b> ${esc(t.does)}</p>
@@ -933,53 +991,95 @@ function mixCard(vals) {
     <p>האחוזים מראים את החלוקה בין הסוגים. בדוח אין להם טווח: את הכמות של כל סוג קוראים בספירות שלמטה.</p></div>`;
 }
 
-let boardDate = null;
+// The board is a set of screens (Anat, 01.12.2026: "לחלק את המידע לנושאים... לפרק מסכים לתת מסכים"):
+// a summary, then one screen per network of the body. Each topic screen is a short list (light, name, gauge, value),
+// and one test opened beside it with the whole explanation. Address: #r=<date>&t=<topic>&x=<test>.
+let boardDate = null; let boardTopic = ''; let boardTest = '';
 function renderSaved() {
   $('#saved').innerHTML = SAVED.length ? `<span class="dl">בדיקות הדם של ${esc(CASE.name_he)}, שמורות באפליקציה:</span>${SAVED.map((r) => `<button class="dtb" data-r="${r.date}" aria-pressed="${boardDate === r.date}"><span class="n">${fmtDate(r.date)}</span><small>${Object.keys(r.values).length} בדיקות דם</small></button>`).join('')}${boardDate ? '<button class="btn" id="boardOff">חזרה לתיק שלי</button>' : ''}` : '';
   $('#saved').querySelectorAll('.dtb').forEach((b) => b.addEventListener('click', () => openBoard(boardDate === b.dataset.r ? null : b.dataset.r)));
   $('#boardOff')?.addEventListener('click', () => openBoard(null));
 }
 
-function openBoard(date) {
+// Toward green or away from it, between two dates: the light first, then the distance from the middle of the printed range.
+function direction(prev, x) {
+  if (!prev || x.lo == null) return '';
+  const r = (v) => RANK[light({ ...x, v })]; const mid = (x.lo + x.hi) / 2;
+  const a = r(prev.v); const b = r(x.v);
+  if (a !== b) return b > a ? 'toward' : 'away';
+  const da = Math.abs(prev.v - mid); const db = Math.abs(x.v - mid);
+  return Math.abs(da - db) < (x.hi - x.lo) * 0.02 ? 'same' : db < da ? 'toward' : 'away';
+}
+const DIR = { toward: 'התקרב לירוק', away: 'התרחק מהירוק', same: 'כמעט לא זז' };
+
+function miniGauge(x) {
+  if (x.lo == null && !x.want) return '<span class="nog">בלי טווח</span>';
+  return gauge(x).replace('class="gauge"', 'class="gauge mini"').replace(/<text[^>]*>[^<]*<\/text>/g, '');
+}
+
+function openBoard(date, topic = '', test = '') {
   boardDate = date && SAVED.some((r) => r.date === date) ? date : null;
   document.body.classList.toggle('board-on', !!boardDate);
-  history.replaceState(null, '', location.pathname + location.search + (boardDate ? `#r=${boardDate}` : ''));
-  renderSaved();
-  const box = $('#board'); box.hidden = !boardDate;
-  if (!boardDate) { box.innerHTML = ''; return; }
-  const rep = SAVED.find((r) => r.date === boardDate); const vals = rep.values;
+  const rep = boardDate && SAVED.find((r) => r.date === boardDate); const vals = rep ? rep.values : {};
   const ids = Object.keys(vals).filter((id) => byId[id]);
-  const outs = ids.filter((id) => ['low', 'high'].includes(status(vals[id])));
-  const wants = ids.filter((id) => ['wanthigh', 'wantlow'].includes(status(vals[id])));
-  const none = ids.filter((id) => status(vals[id]) === 'none');
-  const inN = ids.length - outs.length - wants.length - none.length;
-  const jump = (id) => `<button class="jump" data-j="${id}">${esc(byId[id].he)}</button>`;
   const groups = ORDER.map((g) => GROUP[g]).filter((g) => ids.some((id) => byId[id].g === g.id));
-  const qs = [...outs, ...wants].map((id) => boardQ(byId[id], vals[id]));
-  qs.push('האם יש בדיקה שכדאי לחזור עליה, ומתי?');
-  box.innerHTML = `
-    <div class="bhead">
-      <div><div class="k">${esc(CASE.name_he)} · ${esc(rep.lab_he)} · נלקח ב-<span class="n">${fmtDate(rep.date)}</span>, <span class="n">${rep.time}</span></div>
-        <h2 class="lh">${['green', 'amber', 'red'].map((lt) => `<span style="color:${LIGHT[lt].c}"><span class="n">${ids.filter((id) => light(vals[id]) === lt).length}</span> ב${LIGHT[lt].he}</span>`).join(', ')}</h2>
-        <p class="lights">${['red', 'amber'].map((lt) => { const xs = ids.filter((id) => !DIFF.includes(id) && light(vals[id]) === lt); return xs.length ? `<span class="lrow">${dot(lt)}<b>${LIGHT[lt].he}, <span class="n">${xs.length}</span>:</b> ${xs.map(jump).join(' ')}</span>` : ''; }).join('')}</p></div>
-      <div class="bdocs"><b>מסמכי המקור, כפי שהודפסו (פרטים מזהים מושחרים)</b><div class="ops">${rep.docs.map((d) => `<a class="btn" href="${d.doc}" target="_blank" rel="noopener">${esc(d.he)}</a>`).join('')}</div>
-        <button class="btn solid" id="toFile">הוספה לתיק שלי, למעקב בין תאריכים</button></div>
-    </div>
-    <div class="bglance"><div><b>${ids.length}</b><span>בדיקות</span></div>${['green', 'amber', 'red', 'gray'].map((lt) => `<div class="lc" style="--lt:${LIGHT[lt].c};--lt-soft:${LIGHT[lt].soft}"><b>${ids.filter((id) => light(vals[id]) === lt).length}</b><span>${dot(lt)}${{ green: 'בתוך הטווח', amber: 'קרוב לגבול, או לא ברצוי', red: 'מחוץ לטווח', gray: 'בלי טווח בדוח' }[lt]}</span></div>`).join('')}</div>
-    <p class="bkey"><b>רמזור:</b> ${dot('green')}ירוק בתוך הטווח שהמעבדה הדפיסה. ${dot('amber')}צהוב בעשירית האחרונה של הטווח, או מחוץ ל"ערך הרצוי" שהמעבדה כתבה. ${dot('red')}אדום מחוץ לטווח. ${dot('gray')}אפור כשהדוח לא הדפיס טווח. הצבע נקרא מהמספרים של המעבדה בלבד, והוא סיבה לשאול, לא אבחנה.</p>
-    ${groups.map((g) => {
-      const gi = ids.filter((id) => byId[id].g === g.id && !DIFF.includes(id));
-      const cnt = (lt) => gi.filter((id) => light(vals[id]) === lt).length;
-      return `<section class="bgroup" data-g="${g.id}"><header><h3>${esc(g.he)}</h3><small>בעיר של הגוף: ${esc(g.city)} · <span class="n">${gi.length + (g.id === 'defense' ? DIFF.filter((id) => vals[id]).length : 0)}</span> בדיקות <span class="gl-lights">${['green', 'amber', 'red'].filter((lt) => cnt(lt)).map((lt) => `${dot(lt)}<span class="n">${cnt(lt)}</span>`).join(' ')}</span></small></header>
-        <p class="gl">${esc(g.from)} ${esc(g.does)}</p>
-        ${g.id === 'defense' ? mixCard(vals) : ''}
-        <div class="cards">${gi.sort((a, b) => RANK[light(vals[a])] - RANK[light(vals[b])]).map((id) => tcard(id, vals[id], rep.date)).join('')}</div></section>`;
-    }).join('')}
-    <section class="bqs"><h3>לשאול את הרופא, מהדוח הזה</h3><ol>${qs.map((q) => `<li>${esc(q)}</li>`).join('')}</ol><button class="btn" id="copyBq">העתקת השאלות</button></section>`;
-  box.querySelectorAll('.jump').forEach((b) => b.addEventListener('click', () => {
-    const el = document.getElementById(`t-${b.dataset.j}`); if (!el) return;
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600);
+  boardTopic = groups.some((g) => g.id === topic) ? topic : '';
+  const inTopic = (g) => ids.filter((id) => byId[id].g === g && !DIFF.includes(id)).sort((a, b) => RANK[light(vals[a])] - RANK[light(vals[b])]);
+  boardTest = boardTopic ? (inTopic(boardTopic).includes(test) ? test : inTopic(boardTopic)[0]) : '';
+  history.replaceState(null, '', location.pathname + location.search + (boardDate ? `#r=${boardDate}${boardTopic ? `&t=${boardTopic}&x=${boardTest}` : ''}` : ''));
+  renderSaved();
+  const box = $('#board'); box.hidden = !boardDate; $('#bside').hidden = !boardDate;
+  if (!boardDate) { box.innerHTML = ''; return; }
+
+  const cnt = (list, lt) => list.filter((id) => light(vals[id]) === lt).length;
+  const dots = (list) => list.map((id) => `<i class="dot sm" style="background:${LIGHT[light(vals[id])].c}" title="${esc(byId[id].he)}"></i>`).join('');
+  const pos = groups.findIndex((g) => g.id === boardTopic);
+  const tabs = `<nav class="btabs" aria-label="נושאי הדוח">
+    <button class="btab" data-t="" aria-pressed="${!boardTopic}"><b>סיכום</b><span>${dots(ids.filter((id) => !DIFF.includes(id)).filter((id) => light(vals[id]) === 'red' || light(vals[id]) === 'amber'))}</span></button>
+    ${groups.map((g) => `<button class="btab" data-t="${g.id}" aria-pressed="${boardTopic === g.id}"><b>${esc(g.he)}</b><span>${dots(inTopic(g.id))}</span></button>`).join('')}</nav>`;
+  const pager = boardTopic ? `<div class="bpager">
+    <button class="btn" data-go="${pos > 0 ? groups[pos - 1].id : ''}">הקודם: ${pos > 0 ? esc(groups[pos - 1].he) : 'סיכום'}</button>
+    <span><span class="n">${pos + 1}/${groups.length}</span> · ${esc(groups[pos].he)}</span>
+    ${pos < groups.length - 1 ? `<button class="btn" data-go="${groups[pos + 1].id}">הבא: ${esc(groups[pos + 1].he)}</button>` : '<button class="btn" data-go="">חזרה לסיכום</button>'}</div>` : '';
+
+  let body;
+  if (!boardTopic) {
+    const watch = ids.filter((id) => !DIFF.includes(id) && ['red', 'amber'].includes(light(vals[id]))).sort((a, b) => RANK[light(vals[a])] - RANK[light(vals[b])]);
+    body = `
+      <div class="k">${esc(CASE.name_he)} · ${esc(rep.lab_he)} · נלקח ב-<span class="n">${fmtDate(rep.date)}</span>, <span class="n">${rep.time}</span></div>
+      <h2 class="lh">${['green', 'amber', 'red'].map((lt) => `<span style="color:${LIGHT[lt].c}"><span class="n">${cnt(ids, lt)}</span> ב${LIGHT[lt].he}</span>`).join(', ')}</h2>
+      <p class="bkey">${dot('green')}בתוך הטווח שהמעבדה הדפיסה. ${dot('amber')}קרוב לגבול, או לא בערך הרצוי. ${dot('red')}מחוץ לטווח. ${dot('gray')}אין טווח בדוח. הצבע הוא סיבה לשאול, לא אבחנה.</p>
+      <h3 class="bsub">מה לבדוק קודם</h3>
+      <div class="watch">${watch.map((id) => { const x = vals[id]; const lt = light(x); return `<button class="wcard" data-t="${byId[id].g}" data-x="${id}" style="--lt:${LIGHT[lt].c};--lt-soft:${LIGHT[lt].soft}"><span class="wn">${dot(lt)}${esc(byId[id].he)}</span><b class="n">${fmtV(x.v)}</b><small>${lightText(x)}</small>${miniGauge(x)}</button>`; }).join('')}</div>
+      <h3 class="bsub">הדוח לפי רשתות הגוף</h3>
+      <div class="ttiles">${groups.map((g) => { const l = inTopic(g.id); const q = cnt(l, 'red') + cnt(l, 'amber'); return `<button class="ttile" data-t="${g.id}"><b>${esc(g.he)}</b><small>${esc(g.city)}</small><span class="trail">${dots(l)}</span><em>${q ? `<span class="n">${q}</span> לשאול` : 'הכול בירוק'}</em></button>`; }).join('')}</div>`;
+  } else {
+    const g = GROUP[boardTopic]; const list = inTopic(boardTopic);
+    const x = vals[boardTest];
+    body = `
+      <header class="thead"><h2>${esc(g.he)}</h2><p>${esc(g.does)}</p></header>
+      <div class="tsplit">
+        <div class="tlist">${boardTopic === 'defense' ? mixCard(vals) : ''}
+          ${list.map((id) => { const v = vals[id]; const lt = light(v); return `<button class="trow" data-x="${id}" aria-pressed="${id === boardTest}" style="--lt:${LIGHT[lt].c}"><span class="tn">${dot(lt)}${esc(byId[id].he)}</span><span class="tv"><b class="n">${fmtV(v.v)}</b><small class="n">${esc(v.unit)}</small></span>${miniGauge(v)}</button>`; }).join('')}
+        </div>
+        <div class="tdetail">${tcard(boardTest, x, rep.date)}</div>
+      </div>`;
+  }
+  box.innerHTML = tabs + pager + `<div class="bbody">${body}</div>`;
+  box.querySelectorAll('[data-t]').forEach((b) => b.addEventListener('click', () => { openBoard(boardDate, b.dataset.t, b.dataset.x || ''); top(); }));
+  box.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { openBoard(boardDate, b.dataset.go); top(); }));
+  box.querySelectorAll('.trow').forEach((b) => b.addEventListener('click', () => {
+    openBoard(boardDate, boardTopic, b.dataset.x);
+    if (matchMedia('(max-width: 999px)').matches) $('.tdetail')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
+
+  // The reading third: the source documents, the questions, and the way into the file.
+  const qs = ids.filter((id) => ['red', 'amber'].includes(light(vals[id]))).sort((a, b) => RANK[light(vals[a])] - RANK[light(vals[b])]).map((id) => boardQ(byId[id], vals[id]));
+  qs.push('האם יש בדיקה שכדאי לחזור עליה, ומתי?');
+  $('#bside').innerHTML = `
+    <section><h3>מסמכי המקור</h3><p class="note">כפי שהודפסו, עם הפרטים המזהים מושחרים.</p><div class="ops">${rep.docs.map((d) => `<a class="btn" href="${d.doc}" target="_blank" rel="noopener">${esc(d.he)}</a>`).join('')}</div></section>
+    <section><h3>לשאול את הרופא</h3><ol class="qs">${qs.map((q) => `<li>${esc(q)}</li>`).join('')}</ol><button class="btn" id="copyBq">העתקת השאלות</button></section>
+    <section><h3>מעקב</h3><p class="note">הדוח נכנס לתיק שלך, ובדוח הבא כל בדיקה תראה אם התקרבה לירוק.</p><button class="btn solid" id="toFile">הוספה לתיק שלי</button></section>`;
   $('#copyBq').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(qs.map((q, i) => `${i + 1}. ${q}`).join('\n')); $('#copyBq').textContent = 'הועתק'; setTimeout(() => { $('#copyBq').textContent = 'העתקת השאלות'; }, 1500); } catch { /* no clipboard */ }
   });
@@ -989,18 +1089,18 @@ function openBoard(date) {
     if (!r) { r = { date: rep.date, values: {} }; file.reports.push(r); }
     for (const id of ids) {
       const x = vals[id]; const st = status(x);
-      r.values[id] = { v: x.v, unit: x.unit, ...(x.lo != null ? { range: `${x.lo} - ${x.hi}` } : {}), ...(st === 'high' ? { flag: 'H' } : st === 'low' ? { flag: 'L' } : {}) };
+      r.values[id] = { v: x.v, unit: x.unit, ...(x.lo != null ? { range: `${x.lo} - ${x.hi}` } : {}), ...(x.want ? { want: x.want } : {}), ...(st === 'high' ? { flag: 'H' } : st === 'low' ? { flag: 'L' } : {}) };
     }
     file.reports.sort((a, b) => a.date.localeCompare(b.date));
     store(); openBoard(null); render(); mode = 'map'; focus();
   });
-  box.scrollIntoView({ block: 'start' });
 }
+const top = () => $('#board').scrollIntoView({ block: 'start' });
 
 window.__parseText = parseText;
 render();
 renderSaved();
-{ const m = location.hash.match(/r=(\d{4}-\d{2}-\d{2})/); if (m) openBoard(m[1]); }
+{ const h = new URLSearchParams(location.hash.slice(1)); if (h.get('r')) openBoard(h.get('r'), h.get('t') || '', h.get('x') || ''); }
 </script>
 </body>
 </html>
