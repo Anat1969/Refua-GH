@@ -309,6 +309,30 @@ body.board-on .head p { display: none; }
 .bside { display: flex; flex-direction: column; gap: 18px; }
 .bside .qs { margin-bottom: 8px; }
 
+.bq li { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; padding: 4px 6px; margin-inline-start: -6px; }
+.bq li.star > span { background: var(--marker); font-weight: 600; box-shadow: 0 0 0 3px var(--marker); }
+.starb { font: inherit; font-size: 12.5px; border: 0; cursor: pointer; background: #fff; padding: 3px 8px; display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; box-shadow: 0 1px 0 rgba(22,32,43,.08), 0 2px 8px rgba(22,32,43,.18); }
+.starb[aria-pressed="true"] { background: var(--marker); color: var(--ink) !important; }
+.ic { vertical-align: -3px; flex: none; }
+
+.btab b, .ttile b, .thead h2, .bpager .btn, .bdocs .btn, #bside .btn, #saved .btn { display: inline-flex; align-items: center; gap: 6px; }
+.btab b .ic, .ttile b .ic, .thead h2 .ic { color: var(--tc, var(--ink)); }
+.btab[aria-pressed="true"] { background: var(--tc, var(--ink)) !important; }
+.btab[aria-pressed="true"] b .ic { color: #fff; }
+.btab { border-top: 4px solid var(--tc, var(--ink)) !important; }
+.ttile { border-top: 5px solid var(--tc, var(--ink)) !important; }
+.thead { border-bottom: 3px solid var(--tc, var(--ink)); padding-bottom: 6px; }
+.thead h2 { color: var(--tc, var(--ink)); }
+.tline.lead { font-size: 16.5px; }
+.q.qlead { margin: 0; background: var(--marker); padding: 6px 10px; font-weight: 600; font-size: 15px; line-height: 1.45; }
+details.tmore > summary { list-style: none; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 600; padding: 5px 10px; background: var(--btn, #eceef1); box-shadow: inset 0 -2px 0 rgba(22,32,43,.14), 0 3px 9px rgba(22,32,43,.2); margin: 2px 0 8px; }
+details.tmore > summary::-webkit-details-marker { display: none; }
+details.tmore[open] > summary { background: var(--ink); color: #fff; }
+.tdetail { position: static; display: grid; gap: 10px; }
+.t3d .stage3d { position: relative; min-height: 340px; }
+.t3d:empty { display: none; }
+.t3d :is(.b3-tools, .b3-cut, .b3-motion, .b3-seg, .b3-sex, .atlas-ops, .atlas-hint, .b3-hint) { display: none !important; }
+
 @media (max-width: 999px) {
   .lab { grid-template-columns: minmax(0, 1fr); }
   .lab > .main, .lab > .panel { grid-column: 1; grid-row: auto; }
@@ -319,7 +343,9 @@ body.board-on .head p { display: none; }
   .cards { grid-template-columns: minmax(0, 1fr); }
   .tsplit { grid-template-columns: minmax(0, 1fr); }
   .tdetail { position: static; }
-  .btabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .btabs { display: flex; overflow-x: auto; scrollbar-width: none; gap: 6px; padding-bottom: 4px; }
+  .btabs::-webkit-scrollbar { display: none; }
+  .btab { flex: 0 0 auto; min-width: 118px; }
   .bglance { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .focus { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .stage3d { min-height: 380px; order: -1; }
@@ -419,6 +445,7 @@ body.board-on .head p { display: none; }
 <script type="module">
 import { LABS, LAB_GROUPS, LAB_SOURCES, LAB_SKIP } from './js/labs.js';
 import { mountTopbar } from './js/topbar.js';
+import { status, STATUS, isOut, EDGE, light, LIGHT, RANK, lightText, TOPIC, icon } from './js/lablight.js';
 mountTopbar('records');
 
 // Privacy: values live only in this device (localStorage) and in a backup file the user downloads.
@@ -889,31 +916,6 @@ const ORDER = ['blood', 'defense', 'clot', 'liver', 'fats', 'hormones', 'kidney'
 const DIFF = ['neutp', 'lymp', 'monop', 'eosp', 'basop'];
 const num = (x) => `<span class="n">${fmtV(x)}</span>`;
 const rangeHe = (x) => x.lo != null ? `${num(x.lo)} עד ${num(x.hi)}` : x.want ? `${x.want[0] === '<' ? 'קטן מ-' : 'גדול מ-'}${num(x.want[1])}` : '';
-function status(x) {
-  if (x.lo != null) return x.v < x.lo ? 'low' : x.v > x.hi ? 'high' : 'in';
-  if (x.want) return (x.want[0] === '<' ? x.v < x.want[1] : x.v > x.want[1]) ? 'in' : (x.want[0] === '<' ? 'wanthigh' : 'wantlow');
-  return 'none';
-}
-const STATUS = { in: 'בתוך הטווח שבדוח', low: 'מתחת לטווח שבדוח', high: 'מעל הטווח שבדוח', wanthigh: 'מעל הערך הרצוי בדוח', wantlow: 'מתחת לערך הרצוי בדוח', none: 'בדוח אין טווח' };
-const isOut = (st) => st !== 'in' && st !== 'none';
-// The traffic light (Anat, 01.12.2026): green inside the printed range, amber at its last tenth or off the lab's desired value,
-// red outside the printed range, grey where the report prints no range. The light is read from the lab's own numbers only.
-const EDGE = 0.1;
-function light(x) {
-  const st = status(x);
-  if (st === 'none') return 'gray';
-  if (st === 'low' || st === 'high') return 'red';
-  if (st === 'wanthigh' || st === 'wantlow') return 'amber';
-  if (x.lo != null) { const e = (x.hi - x.lo) * EDGE; if ((x.lo > 0 && x.v - x.lo < e) || x.hi - x.v < e) return 'amber'; }
-  return 'green';
-}
-const LIGHT = { green: { he: 'ירוק', c: '#2f7d4a', soft: '#e3f1e6' }, amber: { he: 'צהוב', c: '#d89a00', soft: '#fbf0d2' }, red: { he: 'אדום', c: '#b3261e', soft: '#f8e1df' }, gray: { he: 'אפור', c: '#8a9099', soft: '#eef0f2' } };
-const RANK = { red: 0, amber: 1, green: 2, gray: 3 };
-function lightText(x) {
-  const lt = light(x); const st = status(x);
-  if (lt !== 'amber' || x.want) return STATUS[st];
-  return x.hi - x.v < (x.hi - x.lo) * EDGE ? 'בטווח, קרוב לגבול העליון' : 'בטווח, קרוב לגבול התחתון';
-}
 const dot = (lt) => `<i class="dot" style="background:${LIGHT[lt].c}" aria-hidden="true"></i>`;
 
 // One gauge: the lab's range as a band, the value as a pointer. Numbers run left to right, as on the report.
@@ -958,7 +960,7 @@ function boardQ(t, x) {
 function tcard(id, x, date) {
   const t = byId[id]; const st = status(x); const out = isOut(st); const src = LAB_SOURCES[t.src]; const pv = prevOf(id, date);
   const fix = out
-    ? `<p>המספר הוא מד, לא התקלה. מתקנים את מה שמזיז אותו (למעלה), ואת הסיבה מבררים עם הרופא, יחד עם שאר הבדיקות.</p><p class="q">${esc(boardQ(t, x))}</p>`
+    ? `<p>המספר הוא מד, לא התקלה. מתקנים את מה שמזיז אותו (למעלה), ואת הסיבה מבררים עם הרופא, יחד עם שאר הבדיקות.</p><p>השאלה לרופא מופיעה למעלה, ובמסמך לביקור.</p>`
     : st === 'none' ? '<p>המעבדה לא הדפיסה טווח לבדיקה הזו. היא נקראת יחד עם הבדיקות שלידה.</p>'
     : '<p>בתוך מה שהמעבדה הדפיסה. שומרים את המספר למעקב: בבדיקה הבאה רואים אם הוא זז.</p>';
   const lt = light(x);
@@ -966,15 +968,16 @@ function tcard(id, x, date) {
     <div class="ttop"><h4>${esc(t.he)}${t.he === t.alias[0] ? '' : `<span class="code" dir="ltr">${esc(t.alias[0])}</span>`}</h4><span class="chip">${dot(lt)}${lightText(x)}</span></div>
     <div class="tval"><b>${fmtV(x.v)}</b><small>${esc(x.unit)}</small>${rangeHe(x) ? `<span>${x.want ? 'רצוי' : 'טווח'}: ${rangeHe(x)}</span>` : ''}${x.lo != null && x.v > x.hi * 1.5 ? `<span><mark>פי ${num((x.v / x.hi).toFixed(1))} מהגבול העליון</mark>, מעבר לקצה הסקאלה</span>` : ''}${pv ? `<span>· קודם ${num(pv.v)} (${num(fmtDate(pv.date))})</span><span class="dir dir-${direction(pv, x)}">${DIR[direction(pv, x)] || ''}</span>` : ''}</div>
     ${gauge(x)}
-    <p class="tline"><b>מה היא בודקת:</b> ${esc(t.what)}</p>
-    <p class="tline"><b>על מה זה משפיע:</b> ${esc(t.does)}</p>
-    <div class="tmore">
+    <p class="tline lead"><b>${esc(t.what)}</b></p>
+    ${out ? `<p class="q qlead">${esc(boardQ(t, x))}</p>` : ''}
+    <details class="tmore"><summary>${icon('plus', 14)}הרחבה: על מה זה משפיע, מה מזיז, איך מתקנים</summary>
+      <p class="tline"><b>על מה זה משפיע:</b> ${esc(t.does)}</p>
       <p class="tline"><b>מאיפה זה בא:</b> ${esc(t.from)} <b>בגוף:</b> ${esc(t.where)}.</p>
       <div class="moves"><b>מה ידוע שמזיז את הערך</b><ul>${t.moves.map((m) => `<li>${esc(m)}</li>`).join('')}</ul></div>
       <div class="fix"><b>ואיך מתקנים</b>${fix}</div>
       ${x.note_he ? `<p class="tnote">הערת המעבדה: ${esc(x.note_he)}</p>` : ''}
       <p class="fsrc">מקור: <a href="${src.url}" target="_blank" rel="noopener" dir="ltr">${esc(src.title)}, ${src.year}</a></p>
-    </div>
+    </details>
   </article>`;
 }
 
@@ -996,7 +999,7 @@ function mixCard(vals) {
 // and one test opened beside it with the whole explanation. Address: #r=<date>&t=<topic>&x=<test>.
 let boardDate = null; let boardTopic = ''; let boardTest = '';
 function renderSaved() {
-  $('#saved').innerHTML = SAVED.length ? `<span class="dl">בדיקות הדם של ${esc(CASE.name_he)}, שמורות באפליקציה:</span>${SAVED.map((r) => `<button class="dtb" data-r="${r.date}" aria-pressed="${boardDate === r.date}"><span class="n">${fmtDate(r.date)}</span><small>${Object.keys(r.values).length} בדיקות דם</small></button>`).join('')}${boardDate ? '<button class="btn" id="boardOff">חזרה לתיק שלי</button>' : ''}` : '';
+  $('#saved').innerHTML = SAVED.length ? `<span class="dl">בדיקות הדם של ${esc(CASE.name_he)}, שמורות באפליקציה:</span>${SAVED.map((r) => `<button class="dtb" data-r="${r.date}" aria-pressed="${boardDate === r.date}"><span class="n">${fmtDate(r.date)}</span><small>${Object.keys(r.values).length} בדיקות דם</small></button>`).join('')}${boardDate ? `<button class="btn" id="boardOff">${icon('back', 16)}התיק שלי</button>` : ''}` : '';
   $('#saved').querySelectorAll('.dtb').forEach((b) => b.addEventListener('click', () => openBoard(boardDate === b.dataset.r ? null : b.dataset.r)));
   $('#boardOff')?.addEventListener('click', () => openBoard(null));
 }
@@ -1018,6 +1021,7 @@ function miniGauge(x) {
 }
 
 function openBoard(date, topic = '', test = '') {
+  const stage = $('.stage3d'); if (stage && !$('.focus').contains(stage)) $('.focus').append(stage);
   boardDate = date && SAVED.some((r) => r.date === date) ? date : null;
   document.body.classList.toggle('board-on', !!boardDate);
   const rep = boardDate && SAVED.find((r) => r.date === boardDate); const vals = rep ? rep.values : {};
@@ -1035,12 +1039,12 @@ function openBoard(date, topic = '', test = '') {
   const dots = (list) => list.map((id) => `<i class="dot sm" style="background:${LIGHT[light(vals[id])].c}" title="${esc(byId[id].he)}"></i>`).join('');
   const pos = groups.findIndex((g) => g.id === boardTopic);
   const tabs = `<nav class="btabs" aria-label="נושאי הדוח">
-    <button class="btab" data-t="" aria-pressed="${!boardTopic}"><b>סיכום</b><span>${dots(ids.filter((id) => !DIFF.includes(id)).filter((id) => light(vals[id]) === 'red' || light(vals[id]) === 'amber'))}</span></button>
-    ${groups.map((g) => `<button class="btab" data-t="${g.id}" aria-pressed="${boardTopic === g.id}"><b>${esc(g.he)}</b><span>${dots(inTopic(g.id))}</span></button>`).join('')}</nav>`;
+    <button class="btab" data-t="" aria-pressed="${!boardTopic}"><b>${icon('list', 16)}סיכום</b><span>${dots(ids.filter((id) => !DIFF.includes(id)).filter((id) => light(vals[id]) === 'red' || light(vals[id]) === 'amber'))}</span></button>
+    ${groups.map((g) => `<button class="btab" data-t="${g.id}" aria-pressed="${boardTopic === g.id}" style="--tc:${TOPIC[g.id]?.c}"><b>${icon(TOPIC[g.id]?.icon, 16)}${esc(g.he)}</b><span>${dots(inTopic(g.id))}</span></button>`).join('')}</nav>`;
   const pager = boardTopic ? `<div class="bpager">
-    <button class="btn" data-go="${pos > 0 ? groups[pos - 1].id : ''}">הקודם: ${pos > 0 ? esc(groups[pos - 1].he) : 'סיכום'}</button>
+    <button class="btn" data-go="${pos > 0 ? groups[pos - 1].id : ''}">${icon('back', 16)}${pos > 0 ? esc(groups[pos - 1].he) : 'סיכום'}</button>
     <span><span class="n">${pos + 1}/${groups.length}</span> · ${esc(groups[pos].he)}</span>
-    ${pos < groups.length - 1 ? `<button class="btn" data-go="${groups[pos + 1].id}">הבא: ${esc(groups[pos + 1].he)}</button>` : '<button class="btn" data-go="">חזרה לסיכום</button>'}</div>` : '';
+    ${pos < groups.length - 1 ? `<button class="btn" data-go="${groups[pos + 1].id}">${esc(groups[pos + 1].he)}${icon('next', 16)}</button>` : `<button class="btn" data-go="">סיכום${icon('next', 16)}</button>`}</div>` : '';
 
   let body;
   if (!boardTopic) {
@@ -1052,20 +1056,22 @@ function openBoard(date, topic = '', test = '') {
       <h3 class="bsub">מה לבדוק קודם</h3>
       <div class="watch">${watch.map((id) => { const x = vals[id]; const lt = light(x); return `<button class="wcard" data-t="${byId[id].g}" data-x="${id}" style="--lt:${LIGHT[lt].c};--lt-soft:${LIGHT[lt].soft}"><span class="wn">${dot(lt)}${esc(byId[id].he)}</span><b class="n">${fmtV(x.v)}</b><small>${lightText(x)}</small>${miniGauge(x)}</button>`; }).join('')}</div>
       <h3 class="bsub">הדוח לפי רשתות הגוף</h3>
-      <div class="ttiles">${groups.map((g) => { const l = inTopic(g.id); const q = cnt(l, 'red') + cnt(l, 'amber'); return `<button class="ttile" data-t="${g.id}"><b>${esc(g.he)}</b><small>${esc(g.city)}</small><span class="trail">${dots(l)}</span><em>${q ? `<span class="n">${q}</span> לשאול` : 'הכול בירוק'}</em></button>`; }).join('')}</div>`;
+      <div class="ttiles">${groups.map((g) => { const l = inTopic(g.id); const q = cnt(l, 'red') + cnt(l, 'amber'); return `<button class="ttile" data-t="${g.id}" style="--tc:${TOPIC[g.id]?.c}"><b>${icon(TOPIC[g.id]?.icon, 20)}${esc(g.he)}</b><small>${esc(g.city)}</small><span class="trail">${dots(l)}</span><em>${q ? `<span class="n">${q}</span> לשאול` : 'הכול בירוק'}</em></button>`; }).join('')}</div>`;
   } else {
     const g = GROUP[boardTopic]; const list = inTopic(boardTopic);
     const x = vals[boardTest];
     body = `
-      <header class="thead"><h2>${esc(g.he)}</h2><p>${esc(g.does)}</p></header>
+      <header class="thead" style="--tc:${TOPIC[boardTopic]?.c}"><h2>${icon(TOPIC[boardTopic]?.icon, 30)}${esc(g.he)}</h2><p>${esc(g.does)}</p></header>
       <div class="tsplit">
         <div class="tlist">${boardTopic === 'defense' ? mixCard(vals) : ''}
           ${list.map((id) => { const v = vals[id]; const lt = light(v); return `<button class="trow" data-x="${id}" aria-pressed="${id === boardTest}" style="--lt:${LIGHT[lt].c}"><span class="tn">${dot(lt)}${esc(byId[id].he)}</span><span class="tv"><b class="n">${fmtV(v.v)}</b><small class="n">${esc(v.unit)}</small></span>${miniGauge(v)}</button>`; }).join('')}
         </div>
-        <div class="tdetail">${tcard(boardTest, x, rep.date)}</div>
+        <div class="tdetail">${tcard(boardTest, x, rep.date)}<div class="t3d" id="t3d"></div></div>
       </div>`;
   }
   box.innerHTML = tabs + pager + `<div class="bbody">${body}</div>`;
+  // The organ of the open test, lit in the real body of the atlas (the stage of the file, lent to this screen).
+  if (boardTopic && stage) { $('#t3d').append(stage); cur = boardTest; mode = 'test'; $('#where').innerHTML = `<span>בגוף: ${esc(byId[boardTest].where)}</span>`; show3d(byId[boardTest]); }
   box.querySelectorAll('[data-t]').forEach((b) => b.addEventListener('click', () => { openBoard(boardDate, b.dataset.t, b.dataset.x || ''); top(); }));
   box.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { openBoard(boardDate, b.dataset.go); top(); }));
   box.querySelectorAll('.trow').forEach((b) => b.addEventListener('click', () => {
@@ -1074,12 +1080,24 @@ function openBoard(date, topic = '', test = '') {
   }));
 
   // The reading third: the source documents, the questions, and the way into the file.
-  const qs = ids.filter((id) => ['red', 'amber'].includes(light(vals[id]))).sort((a, b) => RANK[light(vals[a])] - RANK[light(vals[b])]).map((id) => boardQ(byId[id], vals[id]));
-  qs.push('האם יש בדיקה שכדאי לחזור עליה, ומתי?');
+  // A question the owner marks as important turns yellow and goes first, here and in the visit document (lab/visit.html).
+  const STAR = 'refua.star';
+  let stars = {}; try { stars = JSON.parse(localStorage.getItem(STAR) || '{}'); } catch { /* private mode */ }
+  const mine = stars[rep.date] || {};
+  const isStar = (id) => mine[id] ?? light(vals[id]) === 'red';
+  const qids = ids.filter((id) => ['red', 'amber'].includes(light(vals[id]))).sort((a, b) => (isStar(b) - isStar(a)) || (RANK[light(vals[a])] - RANK[light(vals[b])]));
+  const qs = [...qids.map((id) => boardQ(byId[id], vals[id])), 'האם יש בדיקה שכדאי לחזור עליה, ומתי?'];
   $('#bside').innerHTML = `
-    <section><h3>מסמכי המקור</h3><p class="note">כפי שהודפסו, עם הפרטים המזהים מושחרים.</p><div class="ops">${rep.docs.map((d) => `<a class="btn" href="${d.doc}" target="_blank" rel="noopener">${esc(d.he)}</a>`).join('')}</div></section>
-    <section><h3>לשאול את הרופא</h3><ol class="qs">${qs.map((q) => `<li>${esc(q)}</li>`).join('')}</ol><button class="btn" id="copyBq">העתקת השאלות</button></section>
-    <section><h3>מעקב</h3><p class="note">הדוח נכנס לתיק שלך, ובדוח הבא כל בדיקה תראה אם התקרבה לירוק.</p><button class="btn solid" id="toFile">הוספה לתיק שלי</button></section>`;
+    <section><h3>מסמכי המקור</h3><p class="note">כפי שהודפסו, עם הפרטים המזהים מושחרים.</p><div class="ops">${rep.docs.map((d) => `<a class="btn" href="${d.doc}" target="_blank" rel="noopener">${icon('doc', 16)}${esc(d.he)}</a>`).join('')}</div></section>
+    <section><h3>לשאול את הרופא</h3><p class="note">סמני <b>חשוב</b>, והשאלה עולה לראש הרשימה, במרקר.</p>
+      <ol class="qs bq">${qids.map((id, i) => `<li class="${isStar(id) ? 'star' : ''}"><span>${esc(qs[i])}</span><button class="starb" data-star="${id}" aria-pressed="${isStar(id)}">${icon('star', 15)}חשוב</button></li>`).join('')}<li>${esc(qs[qs.length - 1])}</li></ol>
+      <div class="ops"><a class="btn solid" href="lab/visit.html?r=${rep.date}">${icon('doc')}מסמך לביקור, A4</a><button class="btn" id="copyBq">${icon('copy')}העתקה</button></div></section>
+    <section><h3>מעקב</h3><p class="note">הדוח נכנס לתיק שלך, ובדוח הבא כל בדיקה תראה אם התקרבה לירוק.</p><button class="btn solid" id="toFile">${icon('plus', 16)}הוספה לתיק שלי</button></section>`;
+  $('#bside').querySelectorAll('.starb').forEach((b) => b.addEventListener('click', () => {
+    const id = b.dataset.star; mine[id] = !isStar(id); stars[rep.date] = mine;
+    try { localStorage.setItem(STAR, JSON.stringify(stars)); } catch { /* private mode */ }
+    openBoard(boardDate, boardTopic, boardTest);
+  }));
   $('#copyBq').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(qs.map((q, i) => `${i + 1}. ${q}`).join('\n')); $('#copyBq').textContent = 'הועתק'; setTimeout(() => { $('#copyBq').textContent = 'העתקת השאלות'; }, 1500); } catch { /* no clipboard */ }
   });

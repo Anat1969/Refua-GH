@@ -950,3 +950,29 @@ mark.ins { background: var(--marker); color: inherit; padding: 0 2px; }
 .draft-acts .btn.solid { background: var(--ink); color: #fff; }
 html.sheet-open { overflow: hidden; }
 @media (max-width: 640px) { .sheet-over { padding: 8px 0 24px; } .sheet-box { padding: 10px; } }
+
+/* Text never on text (Anat, 01.12.2026: "יש טקסטים שעולים על טקסטים, תקן"). */
+.nav .chip, .tb-nav a { white-space: nowrap; }
+@media (max-width: 1240px) {
+  .brand-sub { display: none; }
+  .nav { gap: 4px; }
+  .nav .chip { padding-inline: 7px; font-size: 14px; }
+}
+/* The cabinet: the panel third is narrow under 1280, so the tiles go two to a row and the number keeps its own line. */
+@media (min-width: 1000px) and (max-width: 1279px) {
+  body.is-home .cabinet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+body.is-home .wonder-tile { grid-template-columns: minmax(0, 1fr); overflow: hidden; }
+body.is-home .wt-big { overflow-wrap: anywhere; }
+.wt-unit { display: inline-block; }
+/* The way through the app, step by step (Anat, 01.12.2026: "לעבור בצורה מסודרת מדף הכריכה לפתיחה"). */
+.page-roles .path { counter-reset: none; }
+.page-roles .path li { position: relative; }
+.page-roles .path li + li::before { content: ''; position: absolute; inset-inline-end: 100%; top: 50%; width: var(--s2); border-top: 2px solid var(--ink); }
+.page-roles .role { position: relative; }
+.page-roles .role-n { width: 26px; height: 26px; display: grid; place-items: center; background: var(--ink); color: #fff; font-size: 13px; }
+.page-roles .role span:last-child, .page-roles .role span:nth-last-child(2) { font-size: 13px; color: var(--graphite); line-height: 1.45; }
+.page-roles .here .role { background: var(--marker); }
+.page-roles .role em { font-style: normal; font-size: 12px; font-weight: 600; position: absolute; top: 12px; inset-inline-end: 10px; }
+.page-roles .path { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (max-width: 760px) { .page-roles .path { grid-template-columns: repeat(2, minmax(0, 1fr)); } .page-roles .path li + li::before { display: none; } }

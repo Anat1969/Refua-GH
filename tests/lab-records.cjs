@@ -111,8 +111,8 @@ const ok = (name, cond) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${name}`); i
   ok('traffic light: the headline counts 24 green, 4 amber, 2 red', (await page.locator('#board h2.lh').innerText()).replace(/\s+/g, ' ').includes('24 בירוק, 4 בצהוב, 2 באדום'));
   ok('the summary shows only what to check first: 6 cards, red first', (await page.locator('.wcard').count()) === 6 && (await page.locator('.wcard').first().getAttribute('data-x')) === 'tsh');
   ok('one tile and one tab for each network of the report', (await page.locator('.ttile').count()) === 6 && (await page.locator('.btab').count()) === 7);
-  ok('three source documents sit in the reading frame', (await page.locator('#bside a').count()) === 3);
-  for (const d of await page.locator('#bside a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) { const r = await page.request.get(`${BASE}/${d}`); ok(`source document ${d} is served`, r.ok()); }
+  ok('three source documents sit in the reading frame', (await page.locator('#bside a[href^="docs/"]').count()) === 3);
+  for (const d of await page.locator('#bside a[href^="docs/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) { const r = await page.request.get(`${BASE}/${d}`); ok(`source document ${d} is served`, r.ok()); }
   ok('the questions come from red and amber tests', (await page.locator('#bside .qs li').count()) === 7);
   await page.locator('.wcard[data-x="tsh"]').click();
   ok('a card on the summary opens its network, with that test open', new URL(page.url()).hash.includes('t=hormones') && (await page.locator('.tdetail h4').innerText()).includes('TSH'));
@@ -125,6 +125,24 @@ const ok = (name, cond) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${name}`); i
   ok('a row opens its explanation beside the list', (await page.locator('.tdetail h4').innerText()).includes('HDL') && (await page.locator('.tdetail .fix').count()) === 1);
   await page.locator('.btab[data-t="defense"]').click();
   ok('the five shares of the white cells are one bar', (await page.locator('.mix').count()) === 1);
+  // The visit document (Anat, 01.12.2026: a doctor's A4, the important question in yellow)
+  await page.locator('.starb[data-star="ldl"]').click();
+  ok('marking a question important turns it yellow and moves it up', (await page.locator('#bside .bq li.star').count()) === 3);
+  const starred = await page.evaluate(() => localStorage.getItem('refua.star'));
+  const vp = await browser.newPage({ viewport: { width: 1000, height: 1300 } });
+  await vp.addInitScript((v) => { try { localStorage.setItem('refua.star', v); } catch {} }, starred);
+  await vp.route(/appofapp/, (r) => r.fulfill({ body: '' }));
+  await vp.goto(`${BASE}/lab/visit.html?r=2026-11-29`); await vp.waitForFunction(() => document.body.dataset.ready === '1');
+  ok('the visit document has two A4 sheets', (await vp.locator('.sheet').count()) === 2);
+  ok('the questions come first, the marked ones in yellow', (await vp.locator('.q.star').count()) === 3 && (await vp.locator('.q').first().evaluate((e) => e.classList.contains('star'))));
+  ok('each question carries its data and its explanation', (await vp.locator('.q .data').count()) === 6 && (await vp.locator('.q .why').count()) === 6);
+  ok('the thyroid question brings the PET-CT line', (await vp.locator('.q .ctx').first().innerText()).includes('PET-CT'));
+  ok('all 36 tests are in the table', (await vp.locator('tbody tr:not(.g)').count()) === 36);
+  await vp.emulateMedia({ media: 'print' });
+  const spill = await vp.evaluate(() => [...document.querySelectorAll('.sheet')].map((s) => s.scrollHeight - s.clientHeight));
+  ok(`in print, nothing spills off a sheet (${spill})`, spill.every((d) => d <= 1));
+  ok('the document holds no identity number', !/\b\d{8,9}\b/.test(await vp.locator('#doc').innerText()));
+  await vp.close();
   await page.locator('#toFile').click();
   ok('the report goes into the file for tracking', await page.locator('#dates .dt[data-date="2026-11-29"]').count() === 1 && !(await page.locator('#board').isVisible()));
   ok('traffic light in the file: TSH row is red', (await page.locator('.row[data-id="tsh"]').getAttribute('style')).includes('#b3261e'));

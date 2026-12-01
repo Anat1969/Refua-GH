@@ -502,11 +502,12 @@ let quizState = { answers: {} };
 
 // The page system (Claude-GH CLAUDE.md, section 4): every page speaks to a different power in the reader.
 const PAGE_ROLES = [
-  { to: 'רגש', name: 'כריכה', what: 'השקפים נדלקים אחד אחד, עד שהגוף כולו עיר של רשתות.', href: '#' },
-  { to: 'רוח', name: 'פתיחה', what: 'למה ואיך: על רגל אחת, המספרים והסרטון.', href: '#v=intro' },
-  { to: 'שכל', name: 'מפת הגוף, מחלות, גילויים', what: 'הכלים: תשע מערכות בשלוש רמות עומק, מחלות וציר זמן.', href: '#v=home' },
-  { to: 'יצר', name: 'יצירות', what: 'לוחות A4 לתערוכה, וארבעה תוצרים: כתבה, מאמר, מסה ויצירה.', href: '#v=creations&o=outputs' },
-  { to: 'אמון', name: 'מקורות', what: 'כל משפט עם מקור, ושכבה: ידוע, נאמר או מאמינים.', href: '#v=sources' },
+  { to: 'רגש', name: 'כריכה', what: 'השקפים נדלקים אחד אחד.', href: '#' },
+  { to: 'רוח', name: 'פתיחה', what: 'על רגל אחת, המספרים והסרטון.', href: '#v=intro', here: true },
+  { to: 'שכל', name: 'מפת הגוף', what: 'תשע מערכות, מחלות וגילויים.', href: '#v=home' },
+  { to: 'שכל', name: 'בדיקות', what: 'דוח הדם ברמזור, ומסמך לרופא.', href: 'lab/records.html' },
+  { to: 'יצר', name: 'כתבות', what: 'כתבה, מאמר ומסה על כל מערכת.', href: '#v=creations' },
+  { to: 'אמון', name: 'מקורות', what: 'כל משפט עם מקור ושכבה.', href: '#v=sources' },
 ];
 
 // The opening page: the film, the one-foot teaching, and one way in. The atlas itself is the next page (#v=home).
@@ -536,8 +537,8 @@ function introView() {
     </div>
     <div class="intro-video"><div class="home-demo" data-aoa-demo="hero" aria-label="סרטון הדגמה"></div></div>
     <section class="page-roles" aria-labelledby="h-roles">
-      <h2 id="h-roles" class="label">כל דף והתפקיד שלו</h2>
-      <ol>${PAGE_ROLES.map((r) => `<li><a class="role press-soft" href="${r.href}"><span class="role-to">${r.to}</span><b>${r.name}</b><span>${r.what}</span></a></li>`).join('')}</ol>
+      <h2 id="h-roles" class="label">הדרך באפליקציה, צעד אחר צעד</h2>
+      <ol class="path">${PAGE_ROLES.map((r, i) => `<li${r.here ? ' class="here"' : ''}><a class="role press-soft" href="${r.href}"${r.here ? ' aria-current="page"' : ''}><span class="role-n num">${i + 1}</span><b>${r.name}</b><span>${r.what}</span>${r.here ? '<em>את כאן</em>' : ''}</a></li>`).join('')}</ol>
     </section>`;
 }
 
@@ -924,9 +925,11 @@ function render() {
   $('#creations-page').hidden = !isCr;
   if (isCr) {
     // Two views of one page: the A4 boards (the shared <app-creations>) and the four outputs (js/outputs.js).
-    const o = new URLSearchParams(location.hash.slice(1)).get('o');
+    // Articles first (Anat, 01.12.2026: "יצירות הן בעצם כתבות"); the A4 boards are the second tab (o=boards).
+    const oRaw = new URLSearchParams(location.hash.slice(1)).get('o');
+    const o = oRaw === 'boards' ? null : (oRaw || 'outputs');
     const page = $('#creations-page');
-    if (!page.firstChild) page.innerHTML = `<nav class="cr-views" aria-label="תצוגת היצירות"><a class="chip press" data-crv="boards" href="#v=creations">לוחות A4</a><a class="chip press" data-crv="outputs" href="#v=creations&o=outputs">ארבעה תוצרים</a></nav><div class="cr-boards"><app-creations src="./creations.json" heading="מה הגוף מלמד: יצירות מהאטלס"></app-creations></div><div class="cr-outputs" hidden></div>`;
+    if (!page.firstChild) page.innerHTML = `<nav class="cr-views" aria-label="תצוגת הכתבות"><a class="chip press" data-crv="outputs" href="#v=creations">כתבות ומאמרים</a><a class="chip press" data-crv="boards" href="#v=creations&o=boards">לוחות A4</a></nav><div class="cr-boards"><app-creations src="./creations.json" heading="מה הגוף מלמד: לוחות מהאטלס"></app-creations></div><div class="cr-outputs" hidden></div>`;
     page.querySelector('.cr-boards').hidden = !!o;
     page.querySelector('.cr-outputs').hidden = !o;
     if (o) mountOutputs(page.querySelector('.cr-outputs'), o); else unmountOutputs();
@@ -963,7 +966,7 @@ function render() {
     g.setAttribute('aria-pressed', String(on));
   });
   $$('[data-view]').forEach((b) => b.setAttribute('aria-current', String((b.dataset.view === v && v !== 'home') || (b.dataset.view === 'system' && v === 'deep') || (b.dataset.view === 'diseases' && v === 'disease'))));
-  document.title = isHome || isIntro || isCover ? 'רפואה: גוף, מחלה, בריאות' : v === 'system' ? `${s.name_he} | רפואה` : v === 'deep' ? `${DEEP[s.id].title_he} | רפואה` : v === 'disease' ? `${(DISEASES.find((x) => x.id === d) || DISEASES[0]).name_he} | רפואה` : v === 'history' ? 'ציר זמן | רפואה' : isCr ? 'יצירות | רפואה' : 'רפואה: גוף, מחלה, בריאות';
+  document.title = isHome || isIntro || isCover ? 'רפואה: גוף, מחלה, בריאות' : v === 'system' ? `${s.name_he} | רפואה` : v === 'deep' ? `${DEEP[s.id].title_he} | רפואה` : v === 'disease' ? `${(DISEASES.find((x) => x.id === d) || DISEASES[0]).name_he} | רפואה` : v === 'history' ? 'ציר זמן | רפואה' : isCr ? 'כתבות | רפואה' : 'רפואה: גוף, מחלה, בריאות';
   document.body.classList.toggle('has-alert', !!panel.querySelector('.alert-card'));
   // On narrow screens the panel sits below the figure: bring the change into view.
   // Except where the stage itself is the content (map, circulation): there the stage stays first.
