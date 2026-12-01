@@ -1014,3 +1014,7 @@ p.insight:not(:has(mark)) { background: linear-gradient(transparent 38%, var(--m
 .sysmark[data-id] text { fill: var(--sc, var(--graphite)); font-weight: 600; }
 .sysmark[data-id] line, .sysmark[data-id] .lead { stroke: var(--sc, currentColor); }
 .sysmark[data-id] .lead-dot { fill: var(--sc, currentColor); }
+/* The articles library as an atlas: each card in the colour of its system. */
+.out-card[data-sys] { border-top: 4px solid var(--sc, transparent); }
+.out-card .genre { display: inline-flex; align-items: center; }
+.out-card[data-sys] .genre { color: var(--sc, inherit); }

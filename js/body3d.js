@@ -1,6 +1,7 @@
 // The real body in 3D: BodyParts3D models (CC BY 4.0, © DBCLS), one per system, loaded on demand.
 // Two looks: ink (porcelain and ink outline, the app's DNA) and tissue (anatomical colour, wet light).
 // Three.js comes from cdnjs through the import map in index.html; the add-ons are vendored (MIT).
+import { sysIcon } from './topics.js';
 // If WebGL or the library is missing, mountAtlas throws and the 2D sheets stay.
 import * as THREE from 'three';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
@@ -46,7 +47,7 @@ export async function mountAtlas(host, systems, { selected, onPick, reduced }) {
   try { const lv = localStorage.getItem(LOOK_KEY); lookChosen = lv === 'tissue' || lv === 'ink'; look = lv === 'tissue' ? 'tissue' : 'ink'; sex = localStorage.getItem(SEX_KEY) === 'm' ? 'm' : 'f'; } catch { /* private mode */ }
 
   host.innerHTML = `
-    <div class="atlas-labels" role="group" aria-label="מערכות בגוף">${systems.map((s) => `<button class="atlas-label press-soft" data-id="${s.id}" aria-pressed="false">${esc(s.short_he || s.name_he)}</button>`).join('')}</div>
+    <div class="atlas-labels" role="group" aria-label="מערכות בגוף">${systems.map((s) => `<button class="atlas-label press-soft" data-id="${s.id}" aria-pressed="false">${sysIcon(s.id, 14)}${esc(s.short_he || s.name_he)}</button>`).join('')}</div>
     <div class="b3-tools" role="group" aria-label="מראה, תנועה וחתך">
       <div class="b3-seg"><button data-b3-look="ink">דיו</button><button data-b3-look="tissue">רקמה</button></div>
       <div class="b3-seg"><button class="b3-move" data-b3-move aria-pressed="false" title="הנפשת התנועה שבתוך הגוף">תנועה</button></div>
