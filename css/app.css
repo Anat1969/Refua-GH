@@ -977,11 +977,40 @@ body.is-home .wt-big { overflow-wrap: anywhere; }
 .page-roles .role em { font-style: normal; font-size: 12px; font-weight: 600; position: absolute; top: 12px; inset-inline-end: 10px; }
 .page-roles .path { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 @media (max-width: 760px) { .page-roles .path { grid-template-columns: repeat(2, minmax(0, 1fr)); } .page-roles .path li + li::before { display: none; } }
-/* The discoveries film, folded above the timeline. */
-.film { margin: var(--s2) 0; }
-.film > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr; gap: 0 10px; align-items: center; padding: 10px 12px; background: var(--ink); color: #fff; box-shadow: inset 0 -2px 0 rgba(0,0,0,.35), 0 3px 9px rgba(22,32,43,.28); }
-.film > summary::-webkit-details-marker { display: none; }
-.film > summary b { font-size: 16px; }
-.film > summary span:last-child { grid-column: 2; font-size: 13px; color: rgba(255,255,255,.75); }
+/* The discoveries film: a button above the timeline, and an enlarged screen over the page. */
+.film-open { width: 100%; text-align: right; font: inherit; border: 0; cursor: pointer; margin: var(--s2) 0; display: grid; grid-template-columns: auto 1fr; gap: 0 10px; align-items: center; padding: 10px 12px; background: var(--ink) !important; color: #fff !important; box-shadow: inset 0 -2px 0 rgba(0,0,0,.35), 0 3px 9px rgba(22,32,43,.28) !important; }
+.film-open b { font-size: 16px; }
+.film-open span:last-child { grid-column: 2; font-size: 13px; color: rgba(255,255,255,.78); }
 .film-play { grid-row: 1 / span 2; width: 0; height: 0; border-block: 9px solid transparent; border-inline-end: 15px solid var(--marker); }
-.film video { width: 100%; display: block; margin-top: 8px; background: #000; aspect-ratio: 16 / 10; }
+.film-dlg { border: 0; padding: 0; background: transparent; width: min(1280px, 94vw); max-height: 94vh; }
+.film-dlg::backdrop { background: rgba(10, 14, 20, .86); }
+.film-box { background: #0f151c; color: #fff; padding: 10px 12px 12px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.film-box header { display: flex; align-items: baseline; gap: 12px; padding: 2px 4px 8px; }
+.film-box header b { font-family: var(--display); font-size: 22px; }
+.film-box header span { font-size: 14px; color: rgba(255,255,255,.7); flex: 1; }
+.film-x { width: 38px; height: 38px; border: 0; cursor: pointer; display: grid; place-items: center; }
+.film-x svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; }
+.film-box video { width: 100%; max-height: 78vh; display: block; background: #000; aspect-ratio: 16 / 10; }
+.film-box .imeta { color: rgba(255,255,255,.6); margin: 6px 4px 0; font-size: 12px; }
+
+/* Topics: every system carries its colour and its icon (Anat, 01.12.2026). */
+.sys-ic { flex: none; vertical-align: -3px; margin-inline-end: 6px; }
+.sys-title { display: flex; align-items: center; color: var(--sc, var(--ink)); }
+.panel-head:has(.sys-title) { border-top: 5px solid var(--sc, transparent); padding-top: 8px; }
+.panel-head:has(.sys-title[data-sys]) { --sc: inherit; }
+.chip-sys { border-bottom: 3px solid var(--sc, transparent) !important; display: inline-flex; align-items: center; }
+.chip-sys[aria-pressed="true"] { background: var(--sc, var(--ink)) !important; color: #fff !important; }
+.chip-sys[aria-pressed="true"] .sys-ic { stroke: #fff; }
+.dz-tile[data-sys] { border-inline-start: 5px solid var(--sc, transparent) !important; }
+.dz-tile b { display: inline-flex; align-items: center; }
+.wonder-tile[data-pick] { border-top: 4px solid var(--sc, transparent) !important; }
+.wt-sys { display: inline-flex; align-items: center; color: var(--sc, var(--graphite)) !important; font-weight: 600; }
+.atlas-label[data-id], .sysmark-label[data-id] { border-inline-start: 4px solid var(--sc, transparent); padding-inline-start: 6px; }
+/* Systematic emphasis: a quantity (number and unit) is bold; an insight is always on the marker. */
+b.qty { font-weight: 700; }
+b.qty .num { font-weight: 700; }
+p.insight:not(:has(mark)) { background: linear-gradient(transparent 38%, var(--marker) 38%, var(--marker) 92%, transparent 92%); display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+/* The figure: each system name and its leader line in the system's colour, with a dot where it ends. */
+.sysmark[data-id] text { fill: var(--sc, var(--graphite)); font-weight: 600; }
+.sysmark[data-id] line, .sysmark[data-id] .lead { stroke: var(--sc, currentColor); }
+.sysmark[data-id] .lead-dot { fill: var(--sc, currentColor); }
