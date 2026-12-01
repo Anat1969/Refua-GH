@@ -186,12 +186,76 @@ input[type=date] { font: inherit; font-size: 14px; border: 0; padding: 5px 8px; 
 .note { font-size: 13px !important; color: var(--graphite); }
 .decl { font-size: 12.5px !important; color: var(--graphite); margin-top: auto !important; border-top: 1px solid var(--hair); padding-top: 10px; }
 
+/* A saved report, read as a board (Anat, 01.12.2026): every test with the lab's own range, where it sits, what it measures and moves */
+.saved { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; padding: 10px 12px; background: var(--plate); }
+.saved .dl { font-size: 13px; color: var(--graphite); }
+.dtb { font: inherit; border: 0; cursor: pointer; background: #fff; padding: 8px 14px; display: grid; text-align: center; box-shadow: 0 1px 0 var(--hair), 0 2px 8px rgba(22,32,43,.1); transition: transform .15s, background .15s; }
+.dtb:hover { transform: translateY(-2px); }
+.dtb .n { font-size: 18px; font-weight: 500; }
+.dtb small { font-size: 12px; color: var(--graphite); }
+.dtb[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.dtb[aria-pressed="true"] small { color: rgba(255,255,255,.75); }
+body.board-on .panel .mine, body.board-on .glance, body.board-on .dates, body.board-on .focus, body.board-on .plates, body.board-on #demo { display: none !important; }
+.board { margin-top: 18px; }
+.bhead { display: grid; grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.bhead .k { font-size: 12.5px; color: var(--graphite); letter-spacing: .04em; }
+.bhead h2 { margin: 4px 0 6px; font-family: var(--display); font-weight: 900; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.08; }
+.bhead p { margin: 0; font-size: 16px; line-height: 1.55; }
+.bhead mark { background: var(--marker); padding: 0 3px; }
+.jump { font: inherit; border: 0; background: var(--marker); padding: 1px 7px; cursor: pointer; font-weight: 600; box-shadow: 0 1px 3px rgba(22,32,43,.15); }
+.jump:hover { transform: translateY(-1px); }
+.bdocs { background: #fff; padding: 12px 14px; box-shadow: 0 1px 0 var(--hair), 0 2px 10px rgba(22,32,43,.07); display: grid; gap: 8px; }
+.bdocs b { font-size: 13px; color: var(--graphite); font-weight: 500; }
+.bdocs .ops { gap: 6px; }
+.bglance { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--hair); margin: 16px 0 0; }
+.bglance div { background: #fff; padding: 10px 12px; }
+.bglance b { display: block; font-family: var(--mono); font-size: 30px; font-weight: 500; line-height: 1.1; }
+.bglance span { font-size: 13px; color: var(--graphite); }
+.bglance .hot { background: var(--marker); }
+.bkey { margin: 10px 0 0; font-size: 13.5px; color: var(--graphite); line-height: 1.5; }
+.bgroup { margin-top: 26px; }
+.bgroup > header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 6px; flex-wrap: wrap; }
+.bgroup h3 { margin: 0; font-family: var(--display); font-size: 26px; font-weight: 900; }
+.bgroup header small { font-size: 13px; color: var(--graphite); }
+.bgroup .gl { margin: 8px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--graphite); }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.tcard { background: var(--plate); padding: 12px 14px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; scroll-margin-top: 90px; }
+.tcard.out { background: #fff; box-shadow: inset 4px 0 0 var(--ink), 0 2px 12px rgba(22,32,43,.1); }
+.tcard.flash { outline: 3px solid var(--marker); }
+.ttop { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.ttop h4 { margin: 0; font-family: var(--display); font-size: 21px; font-weight: 700; line-height: 1.15; }
+.ttop .code { display: block; font-family: var(--mono); font-size: 12px; color: var(--graphite); font-weight: 400; margin-top: 2px; }
+.chip { font-size: 12.5px; padding: 2px 8px; white-space: nowrap; border: 1px solid rgba(22,32,43,.25); }
+.chip.out { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chip.none { color: var(--graphite); border-style: dashed; }
+.tval { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.tval b { font-family: var(--mono); font-weight: 500; font-size: 32px; line-height: 1; direction: ltr; unicode-bidi: isolate; }
+.tval small { font-family: var(--mono); font-size: 13px; color: var(--graphite); direction: ltr; unicode-bidi: isolate; }
+.tval span { font-size: 13px; color: var(--graphite); }
+.gauge { display: block; width: 100%; height: auto; direction: ltr; }
+.tline { margin: 0; font-size: 15px; line-height: 1.5; }
+.tline b { font-weight: 600; }
+.tmore { display: grid; gap: 8px; }
+.tmore .moves li { background: #fff; font-size: 13.5px; }
+.tmore .fix { background: #fff; }
+.tmore .fsrc, .tnote { font-size: 12.5px; color: var(--graphite); margin: 0; }
+body:not(.l2):not(.l3) .board .tline, body:not(.l3) .board .tmore { display: none; }
+.mix { background: #fff; padding: 12px 14px; margin-top: 12px; }
+.mix h4 { margin: 0 0 4px; font-family: var(--display); font-size: 20px; }
+.mix p { margin: 6px 0 0; font-size: 14px; color: var(--graphite); line-height: 1.5; }
+.bqs { background: #fff; padding: 14px 16px; margin-top: 26px; box-shadow: 0 1px 0 var(--hair), 0 2px 10px rgba(22,32,43,.07); }
+.bqs h3 { margin: 0 0 8px; font-family: var(--display); font-size: 22px; }
+.bqs ol { margin: 0 0 10px; padding-inline-start: 22px; font-size: 15px; line-height: 1.55; }
+
 @media (max-width: 999px) {
   .lab { grid-template-columns: minmax(0, 1fr); }
   .lab > .main, .lab > .panel { grid-column: 1; grid-row: auto; }
   .main { padding: 16px; }
   .panel { padding: 16px; }
   .plates { columns: 1; }
+  .bhead { grid-template-columns: minmax(0, 1fr); }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .bglance { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .focus { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .stage3d { min-height: 380px; order: -1; }
 }
@@ -213,6 +277,8 @@ input[type=date] { font: inherit; font-size: 14px; border: 0; padding: 5px 8px; 
         <button class="btn" data-l="3" aria-pressed="false">עומק</button>
       </div>
     </div>
+    <div class="saved" id="saved" role="group" aria-label="דוחות שמורים באפליקציה"></div>
+    <section class="board" id="board" aria-label="הדוח, בדיקה אחר בדיקה" hidden></section>
     <p class="demo" id="demo" hidden><b>דוגמה מומצאת.</b> כשתוסיפי דוח, הדוגמה יורדת, והתיק שלך נשמר רק במכשיר הזה.</p>
     <div class="glance" id="glance"></div>
     <div class="dates" id="dates" role="group" aria-label="ציר הזמן" hidden></div>
@@ -262,14 +328,14 @@ input[type=date] { font: inherit; font-size: 14px; border: 0; padding: 5px 8px; 
       </details>
     </section>
 
-    <section>
+    <section class="mine">
       <h3>לשאול את הרופא</h3>
       <p class="note">סמני <b>?</b> ליד בדיקה, והשאלה נכנסת לכאן. בדיקה שהמעבדה סימנה, או שהשתנתה בין בדיקות, נכנסת לבד.</p>
       <ol class="qs" id="qs"></ol>
       <div class="ops"><button class="btn" id="copyQs">העתקת השאלות</button><button class="btn solid" id="visitBtn">דף לביקור, להדפסה</button></div>
     </section>
 
-    <section>
+    <section class="mine">
       <h3>הבדיקות בתיק</h3>
       <ul class="reports" id="reports"></ul>
       <div class="ops" style="margin-top:10px">
@@ -736,8 +802,155 @@ document.querySelectorAll('.levels .btn').forEach((b) => b.addEventListener('cli
   document.body.classList.toggle('l2', b.dataset.l >= '2'); document.body.classList.toggle('l3', b.dataset.l === '3');
 }));
 
+// ---------- A saved report, read as a board ----------
+// The example case keeps its blood tests in js/case.js, with the source documents beside them (docs/case/).
+// The board draws what the lab printed: the value, the lab's own range or desired value, and nothing it did not print.
+const { CASES } = await import('./js/case.js');
+const CASE = CASES.find((c) => c.id === 'anat');
+const SAVED = (CASE?.labs || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+const ORDER = ['blood', 'defense', 'clot', 'liver', 'fats', 'hormones', 'kidney', 'sugar', 'inflam', 'tumor'];
+const DIFF = ['neutp', 'lymp', 'monop', 'eosp', 'basop'];
+const num = (x) => `<span class="n">${fmtV(x)}</span>`;
+const rangeHe = (x) => x.lo != null ? `${num(x.lo)} עד ${num(x.hi)}` : x.want ? `${x.want[0] === '<' ? 'קטן מ-' : 'גדול מ-'}${num(x.want[1])}` : '';
+function status(x) {
+  if (x.lo != null) return x.v < x.lo ? 'low' : x.v > x.hi ? 'high' : 'in';
+  if (x.want) return (x.want[0] === '<' ? x.v < x.want[1] : x.v > x.want[1]) ? 'in' : (x.want[0] === '<' ? 'wanthigh' : 'wantlow');
+  return 'none';
+}
+const STATUS = { in: 'בתוך הטווח שבדוח', low: 'מתחת לטווח שבדוח', high: 'מעל הטווח שבדוח', wanthigh: 'מעל הערך הרצוי בדוח', wantlow: 'מתחת לערך הרצוי בדוח', none: 'בדוח אין טווח' };
+const isOut = (st) => st !== 'in' && st !== 'none';
+
+// One gauge: the lab's range as a band, the value as a pointer. Numbers run left to right, as on the report.
+function gauge(x) {
+  const W = 320; const H = 54; const L = 14; const R = W - 14; const Y = 30;
+  let d0; let d1; let b0; let b1;
+  if (x.lo != null) { const sp = x.hi - x.lo; d0 = x.lo === 0 ? 0 : Math.max(0, x.lo - sp * 0.45); d1 = x.hi + sp * 0.45; b0 = x.lo; b1 = x.hi; }
+  else if (x.want) { const t = x.want[1]; d0 = 0; d1 = Math.max(t * 2, x.v * 1.25); [b0, b1] = x.want[0] === '<' ? [0, t] : [t, d1]; }
+  else return '';
+  const px = (v) => L + ((Math.min(Math.max(v, d0), d1) - d0) / (d1 - d0)) * (R - L);
+  const over = x.v > d1; const under = x.v < d0;
+  const vx = px(x.v); const st = status(x); const out = isOut(st);
+  const ticks = x.lo != null ? [[x.lo, px(x.lo)], [x.hi, px(x.hi)]] : [[x.want[1], px(x.want[1])]];
+  return `<svg class="gauge" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(STATUS[st])}">
+    <line x1="${L}" x2="${R}" y1="${Y}" y2="${Y}" stroke="#c9ced5" stroke-width="2"/>
+    <rect x="${px(b0)}" y="${Y - 7}" width="${Math.max(2, px(b1) - px(b0))}" height="14" fill="${x.lo != null ? '#ffffff' : '#ffffff'}" stroke="#16202b" stroke-width="1.2"/>
+    ${ticks.map(([v, tx]) => `<text x="${tx}" y="${Y + 22}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4f5965">${fmtV(v)}</text>`).join('')}
+    <path d="M${vx - 7} ${Y - 19} L${vx + 7} ${Y - 19} L${vx} ${Y - 8} Z" fill="${out ? '#16202b' : '#1f4e79'}"/>
+    ${out ? `<rect x="${vx - 9}" y="${Y - 7}" width="18" height="14" fill="#fff0a0" stroke="#16202b"/>` : `<circle cx="${vx}" cy="${Y}" r="4" fill="#1f4e79"/>`}
+    ${over || under ? `<path d="M${over ? R - 2 : L + 2} ${Y} l${over ? -8 : 8} -6 v12 Z" fill="#16202b"/>` : ''}
+  </svg>`;
+}
+
+function prevOf(id, date) { const p = SAVED.filter((r) => r.date < date && r.values[id]).pop(); return p ? { date: p.date, ...p.values[id] } : null; }
+function boardQ(t, x) {
+  const nm = t.he === t.alias[0] || t.alias[0].startsWith(t.he + ' ') ? t.alias[0] : `${t.he} (${t.alias[0]})`;
+  const rg = x.lo != null ? `${fmtV(x.lo)} עד ${fmtV(x.hi)}` : x.want ? `${x.want[0] === '<' ? 'קטן מ-' : 'גדול מ-'}${fmtV(x.want[1])}` : '';
+  return `${nm}: ${fmtV(x.v)} ${x.unit}, ${STATUS[status(x)]}${rg ? ` (${rg})` : ''}. מה זה אומר אצלי, יחד עם שאר הבדיקות, ומה כדאי לבדוק?`;
+}
+
+function tcard(id, x, date) {
+  const t = byId[id]; const st = status(x); const out = isOut(st); const src = LAB_SOURCES[t.src]; const pv = prevOf(id, date);
+  const fix = out
+    ? `<p>המספר הוא מד, לא התקלה. מתקנים את מה שמזיז אותו (למעלה), ואת הסיבה מבררים עם הרופא, יחד עם שאר הבדיקות.</p><p class="q">${esc(boardQ(t, x))}</p>`
+    : st === 'none' ? '<p>המעבדה לא הדפיסה טווח לבדיקה הזו. היא נקראת יחד עם הבדיקות שלידה.</p>'
+    : '<p>בתוך מה שהמעבדה הדפיסה. שומרים את המספר למעקב: בבדיקה הבאה רואים אם הוא זז.</p>';
+  return `<article class="tcard${out ? ' out' : ''}" id="t-${id}">
+    <div class="ttop"><h4>${esc(t.he)}${t.he === t.alias[0] ? '' : `<span class="code" dir="ltr">${esc(t.alias[0])}</span>`}</h4><span class="chip${out ? ' out' : st === 'none' ? ' none' : ''}">${STATUS[st]}</span></div>
+    <div class="tval"><b>${fmtV(x.v)}</b><small>${esc(x.unit)}</small>${rangeHe(x) ? `<span>${x.want ? 'רצוי' : 'טווח'}: ${rangeHe(x)}</span>` : ''}${x.lo != null && x.v > x.hi * 1.5 ? `<span><mark>פי ${num((x.v / x.hi).toFixed(1))} מהגבול העליון</mark>, מעבר לקצה הסקאלה</span>` : ''}${pv ? `<span>· קודם ${num(pv.v)} (${num(fmtDate(pv.date))})</span>` : ''}</div>
+    ${gauge(x)}
+    <p class="tline"><b>מה היא בודקת:</b> ${esc(t.what)}</p>
+    <p class="tline"><b>על מה זה משפיע:</b> ${esc(t.does)}</p>
+    <div class="tmore">
+      <p class="tline"><b>מאיפה זה בא:</b> ${esc(t.from)} <b>בגוף:</b> ${esc(t.where)}.</p>
+      <div class="moves"><b>מה ידוע שמזיז את הערך</b><ul>${t.moves.map((m) => `<li>${esc(m)}</li>`).join('')}</ul></div>
+      <div class="fix"><b>ואיך מתקנים</b>${fix}</div>
+      ${x.note_he ? `<p class="tnote">הערת המעבדה: ${esc(x.note_he)}</p>` : ''}
+      <p class="fsrc">מקור: <a href="${src.url}" target="_blank" rel="noopener" dir="ltr">${esc(src.title)}, ${src.year}</a></p>
+    </div>
+  </article>`;
+}
+
+// The white cells as one whole: the five kinds, side by side, in the share the report printed.
+function mixCard(vals) {
+  const parts = DIFF.filter((id) => vals[id]).map((id) => [id, vals[id].v]);
+  if (parts.length < 3) return '';
+  const tones = ['#16202b', '#1f4e79', '#5b7f3a', '#737373', '#b9a77a'];
+  let x = 0;
+  const segs = parts.map(([id, v], i) => { const w = v * 3.2; const r = `<rect x="${x}" y="0" width="${w}" height="26" fill="${tones[i]}"/>`; x += w; return r; }).join('');
+  return `<div class="mix"><h4>חמשת סוגי תאי ההגנה, כשלם אחד</h4>
+    <svg class="gauge" viewBox="0 0 320 26" role="img" aria-label="החלוקה של תאי הדם הלבנים">${segs}</svg>
+    <p>${parts.map(([id, v], i) => `<span style="display:inline-block;width:10px;height:10px;background:${tones[i]};margin-inline-end:4px"></span>${esc(byId[id].he.replace(', אחוז', ''))} ${num(v + '%')}`).join(' · ')}</p>
+    <p>האחוזים מראים את החלוקה בין הסוגים. בדוח אין להם טווח: את הכמות של כל סוג קוראים בספירות שלמטה.</p></div>`;
+}
+
+let boardDate = null;
+function renderSaved() {
+  $('#saved').innerHTML = SAVED.length ? `<span class="dl">בדיקות הדם של ${esc(CASE.name_he)}, שמורות באפליקציה:</span>${SAVED.map((r) => `<button class="dtb" data-r="${r.date}" aria-pressed="${boardDate === r.date}"><span class="n">${fmtDate(r.date)}</span><small>${Object.keys(r.values).length} בדיקות דם</small></button>`).join('')}${boardDate ? '<button class="btn" id="boardOff">חזרה לתיק שלי</button>' : ''}` : '';
+  $('#saved').querySelectorAll('.dtb').forEach((b) => b.addEventListener('click', () => openBoard(boardDate === b.dataset.r ? null : b.dataset.r)));
+  $('#boardOff')?.addEventListener('click', () => openBoard(null));
+}
+
+function openBoard(date) {
+  boardDate = date && SAVED.some((r) => r.date === date) ? date : null;
+  document.body.classList.toggle('board-on', !!boardDate);
+  history.replaceState(null, '', location.pathname + location.search + (boardDate ? `#r=${boardDate}` : ''));
+  renderSaved();
+  const box = $('#board'); box.hidden = !boardDate;
+  if (!boardDate) { box.innerHTML = ''; return; }
+  const rep = SAVED.find((r) => r.date === boardDate); const vals = rep.values;
+  const ids = Object.keys(vals).filter((id) => byId[id]);
+  const outs = ids.filter((id) => ['low', 'high'].includes(status(vals[id])));
+  const wants = ids.filter((id) => ['wanthigh', 'wantlow'].includes(status(vals[id])));
+  const none = ids.filter((id) => status(vals[id]) === 'none');
+  const inN = ids.length - outs.length - wants.length - none.length;
+  const jump = (id) => `<button class="jump" data-j="${id}">${esc(byId[id].he)}</button>`;
+  const groups = ORDER.map((g) => GROUP[g]).filter((g) => ids.some((id) => byId[id].g === g.id));
+  const qs = [...outs, ...wants].map((id) => boardQ(byId[id], vals[id]));
+  qs.push('האם יש בדיקה שכדאי לחזור עליה, ומתי?');
+  box.innerHTML = `
+    <div class="bhead">
+      <div><div class="k">${esc(CASE.name_he)} · ${esc(rep.lab_he)} · נלקח ב-<span class="n">${fmtDate(rep.date)}</span>, <span class="n">${rep.time}</span></div>
+        <h2><span class="n">${inN}</span> מתוך <span class="n">${ids.length}</span> בתוך מה שהמעבדה הדפיסה</h2>
+        <p>${outs.length ? `<mark><span class="n">${outs.length}</span> מחוץ לטווח:</mark> ${outs.map(jump).join(' ')}. ` : ''}${wants.length ? `<mark><span class="n">${wants.length}</span> לא בערך הרצוי:</mark> ${wants.map(jump).join(' ')}.` : ''}</p></div>
+      <div class="bdocs"><b>מסמכי המקור, כפי שהודפסו (פרטים מזהים מושחרים)</b><div class="ops">${rep.docs.map((d) => `<a class="btn" href="${d.doc}" target="_blank" rel="noopener">${esc(d.he)}</a>`).join('')}</div>
+        <button class="btn solid" id="toFile">הוספה לתיק שלי, למעקב בין תאריכים</button></div>
+    </div>
+    <div class="bglance"><div><b>${ids.length}</b><span>בדיקות</span></div><div><b>${inN}</b><span>בתוך הטווח</span></div><div class="${outs.length ? 'hot' : ''}"><b>${outs.length}</b><span>מחוץ לטווח</span></div><div class="${wants.length ? 'hot' : ''}"><b>${wants.length}</b><span>לא בערך הרצוי</span></div><div><b>${none.length}</b><span>בלי טווח בדוח</span></div></div>
+    <p class="bkey">המלבן הוא הטווח שהמעבדה הדפיסה, והמשולש הוא הערך. ערך מחוץ למלבן מסומן במרקר. טווח הוא של המעבדה ושל השיטה שלה, ולא שיפוט: ערך מחוץ לו הוא סיבה לשאול, לא אבחנה.</p>
+    ${groups.map((g) => {
+      const gi = ids.filter((id) => byId[id].g === g.id && !DIFF.includes(id));
+      const go = gi.filter((id) => isOut(status(vals[id]))).length;
+      return `<section class="bgroup" data-g="${g.id}"><header><h3>${esc(g.he)}</h3><small>בעיר של הגוף: ${esc(g.city)} · <span class="n">${gi.length + (g.id === 'defense' ? DIFF.filter((id) => vals[id]).length : 0)}</span> בדיקות${go ? ` · <mark><span class="n">${go}</span> לשאול</mark>` : ''}</small></header>
+        <p class="gl">${esc(g.from)} ${esc(g.does)}</p>
+        ${g.id === 'defense' ? mixCard(vals) : ''}
+        <div class="cards">${gi.sort((a, b) => isOut(status(vals[b])) - isOut(status(vals[a]))).map((id) => tcard(id, vals[id], rep.date)).join('')}</div></section>`;
+    }).join('')}
+    <section class="bqs"><h3>לשאול את הרופא, מהדוח הזה</h3><ol>${qs.map((q) => `<li>${esc(q)}</li>`).join('')}</ol><button class="btn" id="copyBq">העתקת השאלות</button></section>`;
+  box.querySelectorAll('.jump').forEach((b) => b.addEventListener('click', () => {
+    const el = document.getElementById(`t-${b.dataset.j}`); if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600);
+  }));
+  $('#copyBq').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(qs.map((q, i) => `${i + 1}. ${q}`).join('\n')); $('#copyBq').textContent = 'הועתק'; setTimeout(() => { $('#copyBq').textContent = 'העתקת השאלות'; }, 1500); } catch { /* no clipboard */ }
+  });
+  $('#toFile').addEventListener('click', () => {
+    if (file.example) file = { reports: [], ask: {}, events: [] };
+    let r = file.reports.find((x) => x.date === rep.date);
+    if (!r) { r = { date: rep.date, values: {} }; file.reports.push(r); }
+    for (const id of ids) {
+      const x = vals[id]; const st = status(x);
+      r.values[id] = { v: x.v, unit: x.unit, ...(x.lo != null ? { range: `${x.lo} - ${x.hi}` } : {}), ...(st === 'high' ? { flag: 'H' } : st === 'low' ? { flag: 'L' } : {}) };
+    }
+    file.reports.sort((a, b) => a.date.localeCompare(b.date));
+    store(); openBoard(null); render(); mode = 'map'; focus();
+  });
+  box.scrollIntoView({ block: 'start' });
+}
+
 window.__parseText = parseText;
 render();
+renderSaved();
+{ const m = location.hash.match(/r=(\d{4}-\d{2}-\d{2})/); if (m) openBoard(m[1]); }
 </script>
 </body>
 </html>
