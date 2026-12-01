@@ -1,3 +1,4 @@
+import { SYS_STYLE } from './topics.js';
 // The traffic light of a lab value (Anat, 01.12.2026), read only from what the lab printed: its range, or its desired value.
 // Shared by the board (lab/records.html) and the visit document (lab/visit.html).
 export function status(x) {
@@ -28,11 +29,10 @@ export function lightText(x) {
 
 export const rangeText = (x) => (x.lo != null ? `${x.lo} עד ${x.hi}` : x.want ? `${x.want[0] === '<' ? 'קטן מ-' : 'גדול מ-'}${x.want[1]}` : '');
 // The networks of the body, in the order of the report, each with its own colour (Anat, 01.12.2026: "צבעוניות לגבי נושאים שונים").
-export const TOPIC = {
-  blood: { c: '#9b2335', icon: 'drop' }, defense: { c: '#1f4e79', icon: 'shield' }, clot: { c: '#7a4f9a', icon: 'plug' },
-  liver: { c: '#8a5a2b', icon: 'flask' }, fats: { c: '#b7791f', icon: 'pipe' }, hormones: { c: '#2c7a7b', icon: 'signal' },
-  kidney: { c: '#3b6ea8', icon: 'filter' }, sugar: { c: '#6b7f2a', icon: 'bolt' }, inflam: { c: '#b4463c', icon: 'alarm' }, tumor: { c: '#5a5f66', icon: 'flag' },
-};
+// Each lab network takes the colour of its system in the atlas (Anat, 01.12.2026), so the liver here and the liver there match.
+const SYS_OF = { blood: 'cardio', defense: 'immune', clot: 'cardio', liver: 'digestive', fats: 'cardio', hormones: 'endocrine', kidney: 'urinary', sugar: 'endocrine', inflam: 'immune', tumor: 'reproductive' };
+const ICON_OF = { blood: 'drop', defense: 'shield', clot: 'plug', liver: 'flask', fats: 'pipe', hormones: 'signal', kidney: 'filter', sugar: 'bolt', inflam: 'alarm', tumor: 'flag' };
+export const TOPIC = Object.fromEntries(Object.keys(SYS_OF).map((g) => [g, { c: SYS_STYLE[SYS_OF[g]].c, icon: ICON_OF[g], sys: SYS_OF[g] }]));
 // One line set, 24×24, stroke 1.75: an icon in place of a word where the icon is enough.
 const P = {
   drop: '<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/>',

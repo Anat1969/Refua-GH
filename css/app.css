@@ -1018,3 +1018,8 @@ p.insight:not(:has(mark)) { background: linear-gradient(transparent 38%, var(--m
 .out-card[data-sys] { border-top: 4px solid var(--sc, transparent); }
 .out-card .genre { display: inline-flex; align-items: center; }
 .out-card[data-sys] .genre { color: var(--sc, inherit); }
+/* The discoveries map: each moment in the colour of the system it opened (Anat, 01.12.2026). The chosen one fills with it. */
+.evp[data-sys]:not([data-sys=""]) .ev-dot, .evp[data-sys]:not([data-sys=""]) .ev-badge { stroke: var(--sc); stroke-width: 2; }
+.evp[data-sys]:not([data-sys=""]) .ev-n { fill: var(--sc); font-weight: 700; }
+.evp.on[data-sys]:not([data-sys=""]) .ev-dot, .evp.on[data-sys]:not([data-sys=""]) .ev-badge { fill: var(--sc); stroke: var(--sc); }
+.evp.on[data-sys]:not([data-sys=""]) .ev-n { fill: #fff; }
