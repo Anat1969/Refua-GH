@@ -247,6 +247,25 @@ body:not(.l2):not(.l3) .board .tline, body:not(.l3) .board .tmore { display: non
 .bqs h3 { margin: 0 0 8px; font-family: var(--display); font-size: 22px; }
 .bqs ol { margin: 0 0 10px; padding-inline-start: 22px; font-size: 15px; line-height: 1.55; }
 
+.dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-inline-end: 5px; vertical-align: -1px; box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px rgba(22,32,43,.18); }
+.tcard { border-inline-start: 6px solid var(--lt, #c9ced5); }
+.tcard.lt-red, .tcard.lt-amber { background: #fff; box-shadow: 0 2px 12px rgba(22,32,43,.1); }
+.tcard.lt-red { background: linear-gradient(to left, var(--lt-soft), #fff 55%); }
+.chip { border: 0; background: var(--lt-soft); color: var(--ink); font-weight: 600; display: inline-flex; align-items: center; }
+.tcard.lt-red .chip { background: var(--lt); color: #fff; }
+.tcard.lt-red .tval b { color: var(--lt); }
+.tcard.lt-red .chip .dot { background: #fff !important; box-shadow: none; }
+.tcard.lt-red .tval mark { background: var(--lt-soft); color: var(--lt); font-weight: 600; }
+.bglance .lc { border-top: 5px solid var(--lt); }
+.bglance .lc b { color: var(--lt); }
+.bglance .lc:has(b:not(:empty)) span { color: var(--ink); }
+.lights { display: grid; gap: 6px; }
+.lrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lrow > b { font-weight: 600; }
+.jump { background: #fff; }
+.gl-lights { margin-inline-start: 8px; white-space: nowrap; }
+.gl-lights .n { margin-inline-end: 6px; }
+
 @media (max-width: 999px) {
   .lab { grid-template-columns: minmax(0, 1fr); }
   .lab > .main, .lab > .panel { grid-column: 1; grid-row: auto; }
@@ -819,6 +838,25 @@ function status(x) {
 }
 const STATUS = { in: 'בתוך הטווח שבדוח', low: 'מתחת לטווח שבדוח', high: 'מעל הטווח שבדוח', wanthigh: 'מעל הערך הרצוי בדוח', wantlow: 'מתחת לערך הרצוי בדוח', none: 'בדוח אין טווח' };
 const isOut = (st) => st !== 'in' && st !== 'none';
+// The traffic light (Anat, 01.12.2026): green inside the printed range, amber at its last tenth or off the lab's desired value,
+// red outside the printed range, grey where the report prints no range. The light is read from the lab's own numbers only.
+const EDGE = 0.1;
+function light(x) {
+  const st = status(x);
+  if (st === 'none') return 'gray';
+  if (st === 'low' || st === 'high') return 'red';
+  if (st === 'wanthigh' || st === 'wantlow') return 'amber';
+  if (x.lo != null) { const e = (x.hi - x.lo) * EDGE; if ((x.lo > 0 && x.v - x.lo < e) || x.hi - x.v < e) return 'amber'; }
+  return 'green';
+}
+const LIGHT = { green: { he: 'ירוק', c: '#2f7d4a', soft: '#e3f1e6' }, amber: { he: 'צהוב', c: '#d89a00', soft: '#fbf0d2' }, red: { he: 'אדום', c: '#b3261e', soft: '#f8e1df' }, gray: { he: 'אפור', c: '#8a9099', soft: '#eef0f2' } };
+const RANK = { red: 0, amber: 1, green: 2, gray: 3 };
+function lightText(x) {
+  const lt = light(x); const st = status(x);
+  if (lt !== 'amber' || x.want) return STATUS[st];
+  return x.hi - x.v < (x.hi - x.lo) * EDGE ? 'בטווח, קרוב לגבול העליון' : 'בטווח, קרוב לגבול התחתון';
+}
+const dot = (lt) => `<i class="dot" style="background:${LIGHT[lt].c}" aria-hidden="true"></i>`;
 
 // One gauge: the lab's range as a band, the value as a pointer. Numbers run left to right, as on the report.
 function gauge(x) {
@@ -832,13 +870,24 @@ function gauge(x) {
   const vx = px(x.v); const st = status(x); const out = isOut(st);
   const ticks = x.lo != null ? [[x.lo, px(x.lo)], [x.hi, px(x.hi)]] : [[x.want[1], px(x.want[1])]];
   return `<svg class="gauge" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(STATUS[st])}">
-    <line x1="${L}" x2="${R}" y1="${Y}" y2="${Y}" stroke="#c9ced5" stroke-width="2"/>
-    <rect x="${px(b0)}" y="${Y - 7}" width="${Math.max(2, px(b1) - px(b0))}" height="14" fill="${x.lo != null ? '#ffffff' : '#ffffff'}" stroke="#16202b" stroke-width="1.2"/>
+    ${zones(x, px, d0, d1, b0, b1, L, R, Y)}
+    <rect x="${px(b0)}" y="${Y - 7}" width="${Math.max(2, px(b1) - px(b0))}" height="14" fill="none" stroke="#16202b" stroke-width="1.2"/>
     ${ticks.map(([v, tx]) => `<text x="${tx}" y="${Y + 22}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4f5965">${fmtV(v)}</text>`).join('')}
-    <path d="M${vx - 7} ${Y - 19} L${vx + 7} ${Y - 19} L${vx} ${Y - 8} Z" fill="${out ? '#16202b' : '#1f4e79'}"/>
-    ${out ? `<rect x="${vx - 9}" y="${Y - 7}" width="18" height="14" fill="#fff0a0" stroke="#16202b"/>` : `<circle cx="${vx}" cy="${Y}" r="4" fill="#1f4e79"/>`}
+    <path d="M${vx - 8} ${Y - 21} L${vx + 8} ${Y - 21} L${vx} ${Y - 8} Z" fill="${LIGHT[light(x)].c}" stroke="#16202b" stroke-width="1"/>
+    <circle cx="${vx}" cy="${Y}" r="5.5" fill="${LIGHT[light(x)].c}" stroke="#fff" stroke-width="2"/>
     ${over || under ? `<path d="M${over ? R - 2 : L + 2} ${Y} l${over ? -8 : 8} -6 v12 Z" fill="#16202b"/>` : ''}
   </svg>`;
+}
+
+// The scale painted as a traffic light: red outside the printed range, amber at its last tenth, green inside.
+function zones(x, px, d0, d1, b0, b1, L, R, Y) {
+  const r = (a, b, c) => (px(b) - px(a) > 0.5 ? `<rect x="${px(a)}" y="${Y - 7}" width="${px(b) - px(a)}" height="14" fill="${c}"/>` : '');
+  if (x.lo != null) {
+    const e = (x.hi - x.lo) * EDGE;
+    return r(d0, b0, LIGHT.red.soft) + r(b1, d1, LIGHT.red.soft) + r(b0, b1, LIGHT.green.soft)
+      + (x.lo > 0 ? r(b0, b0 + e, LIGHT.amber.soft) : '') + r(b1 - e, b1, LIGHT.amber.soft);
+  }
+  return r(d0, d1, LIGHT.amber.soft) + r(b0, b1, LIGHT.green.soft);
 }
 
 function prevOf(id, date) { const p = SAVED.filter((r) => r.date < date && r.values[id]).pop(); return p ? { date: p.date, ...p.values[id] } : null; }
@@ -854,8 +903,9 @@ function tcard(id, x, date) {
     ? `<p>המספר הוא מד, לא התקלה. מתקנים את מה שמזיז אותו (למעלה), ואת הסיבה מבררים עם הרופא, יחד עם שאר הבדיקות.</p><p class="q">${esc(boardQ(t, x))}</p>`
     : st === 'none' ? '<p>המעבדה לא הדפיסה טווח לבדיקה הזו. היא נקראת יחד עם הבדיקות שלידה.</p>'
     : '<p>בתוך מה שהמעבדה הדפיסה. שומרים את המספר למעקב: בבדיקה הבאה רואים אם הוא זז.</p>';
-  return `<article class="tcard${out ? ' out' : ''}" id="t-${id}">
-    <div class="ttop"><h4>${esc(t.he)}${t.he === t.alias[0] ? '' : `<span class="code" dir="ltr">${esc(t.alias[0])}</span>`}</h4><span class="chip${out ? ' out' : st === 'none' ? ' none' : ''}">${STATUS[st]}</span></div>
+  const lt = light(x);
+  return `<article class="tcard lt-${lt}" id="t-${id}" style="--lt:${LIGHT[lt].c};--lt-soft:${LIGHT[lt].soft}">
+    <div class="ttop"><h4>${esc(t.he)}${t.he === t.alias[0] ? '' : `<span class="code" dir="ltr">${esc(t.alias[0])}</span>`}</h4><span class="chip">${dot(lt)}${lightText(x)}</span></div>
     <div class="tval"><b>${fmtV(x.v)}</b><small>${esc(x.unit)}</small>${rangeHe(x) ? `<span>${x.want ? 'רצוי' : 'טווח'}: ${rangeHe(x)}</span>` : ''}${x.lo != null && x.v > x.hi * 1.5 ? `<span><mark>פי ${num((x.v / x.hi).toFixed(1))} מהגבול העליון</mark>, מעבר לקצה הסקאלה</span>` : ''}${pv ? `<span>· קודם ${num(pv.v)} (${num(fmtDate(pv.date))})</span>` : ''}</div>
     ${gauge(x)}
     <p class="tline"><b>מה היא בודקת:</b> ${esc(t.what)}</p>
@@ -910,20 +960,20 @@ function openBoard(date) {
   box.innerHTML = `
     <div class="bhead">
       <div><div class="k">${esc(CASE.name_he)} · ${esc(rep.lab_he)} · נלקח ב-<span class="n">${fmtDate(rep.date)}</span>, <span class="n">${rep.time}</span></div>
-        <h2><span class="n">${inN}</span> מתוך <span class="n">${ids.length}</span> בתוך מה שהמעבדה הדפיסה</h2>
-        <p>${outs.length ? `<mark><span class="n">${outs.length}</span> מחוץ לטווח:</mark> ${outs.map(jump).join(' ')}. ` : ''}${wants.length ? `<mark><span class="n">${wants.length}</span> לא בערך הרצוי:</mark> ${wants.map(jump).join(' ')}.` : ''}</p></div>
+        <h2 class="lh">${['green', 'amber', 'red'].map((lt) => `<span style="color:${LIGHT[lt].c}"><span class="n">${ids.filter((id) => light(vals[id]) === lt).length}</span> ב${LIGHT[lt].he}</span>`).join(', ')}</h2>
+        <p class="lights">${['red', 'amber'].map((lt) => { const xs = ids.filter((id) => !DIFF.includes(id) && light(vals[id]) === lt); return xs.length ? `<span class="lrow">${dot(lt)}<b>${LIGHT[lt].he}, <span class="n">${xs.length}</span>:</b> ${xs.map(jump).join(' ')}</span>` : ''; }).join('')}</p></div>
       <div class="bdocs"><b>מסמכי המקור, כפי שהודפסו (פרטים מזהים מושחרים)</b><div class="ops">${rep.docs.map((d) => `<a class="btn" href="${d.doc}" target="_blank" rel="noopener">${esc(d.he)}</a>`).join('')}</div>
         <button class="btn solid" id="toFile">הוספה לתיק שלי, למעקב בין תאריכים</button></div>
     </div>
-    <div class="bglance"><div><b>${ids.length}</b><span>בדיקות</span></div><div><b>${inN}</b><span>בתוך הטווח</span></div><div class="${outs.length ? 'hot' : ''}"><b>${outs.length}</b><span>מחוץ לטווח</span></div><div class="${wants.length ? 'hot' : ''}"><b>${wants.length}</b><span>לא בערך הרצוי</span></div><div><b>${none.length}</b><span>בלי טווח בדוח</span></div></div>
-    <p class="bkey">המלבן הוא הטווח שהמעבדה הדפיסה, והמשולש הוא הערך. ערך מחוץ למלבן מסומן במרקר. טווח הוא של המעבדה ושל השיטה שלה, ולא שיפוט: ערך מחוץ לו הוא סיבה לשאול, לא אבחנה.</p>
+    <div class="bglance"><div><b>${ids.length}</b><span>בדיקות</span></div>${['green', 'amber', 'red', 'gray'].map((lt) => `<div class="lc" style="--lt:${LIGHT[lt].c};--lt-soft:${LIGHT[lt].soft}"><b>${ids.filter((id) => light(vals[id]) === lt).length}</b><span>${dot(lt)}${{ green: 'בתוך הטווח', amber: 'קרוב לגבול, או לא ברצוי', red: 'מחוץ לטווח', gray: 'בלי טווח בדוח' }[lt]}</span></div>`).join('')}</div>
+    <p class="bkey"><b>רמזור:</b> ${dot('green')}ירוק בתוך הטווח שהמעבדה הדפיסה. ${dot('amber')}צהוב בעשירית האחרונה של הטווח, או מחוץ ל"ערך הרצוי" שהמעבדה כתבה. ${dot('red')}אדום מחוץ לטווח. ${dot('gray')}אפור כשהדוח לא הדפיס טווח. הצבע נקרא מהמספרים של המעבדה בלבד, והוא סיבה לשאול, לא אבחנה.</p>
     ${groups.map((g) => {
       const gi = ids.filter((id) => byId[id].g === g.id && !DIFF.includes(id));
-      const go = gi.filter((id) => isOut(status(vals[id]))).length;
-      return `<section class="bgroup" data-g="${g.id}"><header><h3>${esc(g.he)}</h3><small>בעיר של הגוף: ${esc(g.city)} · <span class="n">${gi.length + (g.id === 'defense' ? DIFF.filter((id) => vals[id]).length : 0)}</span> בדיקות${go ? ` · <mark><span class="n">${go}</span> לשאול</mark>` : ''}</small></header>
+      const cnt = (lt) => gi.filter((id) => light(vals[id]) === lt).length;
+      return `<section class="bgroup" data-g="${g.id}"><header><h3>${esc(g.he)}</h3><small>בעיר של הגוף: ${esc(g.city)} · <span class="n">${gi.length + (g.id === 'defense' ? DIFF.filter((id) => vals[id]).length : 0)}</span> בדיקות <span class="gl-lights">${['green', 'amber', 'red'].filter((lt) => cnt(lt)).map((lt) => `${dot(lt)}<span class="n">${cnt(lt)}</span>`).join(' ')}</span></small></header>
         <p class="gl">${esc(g.from)} ${esc(g.does)}</p>
         ${g.id === 'defense' ? mixCard(vals) : ''}
-        <div class="cards">${gi.sort((a, b) => isOut(status(vals[b])) - isOut(status(vals[a]))).map((id) => tcard(id, vals[id], rep.date)).join('')}</div></section>`;
+        <div class="cards">${gi.sort((a, b) => RANK[light(vals[a])] - RANK[light(vals[b])]).map((id) => tcard(id, vals[id], rep.date)).join('')}</div></section>`;
     }).join('')}
     <section class="bqs"><h3>לשאול את הרופא, מהדוח הזה</h3><ol>${qs.map((q) => `<li>${esc(q)}</li>`).join('')}</ol><button class="btn" id="copyBq">העתקת השאלות</button></section>`;
   box.querySelectorAll('.jump').forEach((b) => b.addEventListener('click', () => {
