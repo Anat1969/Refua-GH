@@ -101,7 +101,7 @@ const CROP = { nervous: '120 25 160 80', respiratory: '26 128 348 174', cardio: 
 function plate(imgId, sysId, cls = '') {
   const im = imgId && IMAGES[imgId];
   if (im) {
-    return `<figure class="plate ${cls}"><img src="${im.src}" alt="${esc(im.title_he)}" loading="lazy"><figcaption><b>${esc(im.title_he)}</b><span>${esc(im.by_he)} <span class="latin" dir="ltr">${esc(im.by_en)}</span>, <span class="num">${im.year}</span>. <a class="src" href="${im.page}" target="_blank" rel="noopener">ויקישיתוף, נחלת הכלל</a></span></figcaption></figure>`;
+    return `<figure class="plate ${cls}"><img src="${im.src}" alt="${esc(im.title_he)}" loading="lazy"><figcaption><b>${esc(im.title_he)}</b><span>${esc(im.by_he)} <span class="latin" dir="ltr">${esc(im.by_en)}</span>, <span class="num">${im.year}</span>. <a class="src" href="${im.page}" target="_blank" rel="noopener">${esc(im.lib_he || 'ויקישיתוף, נחלת הכלל')}</a></span></figcaption></figure>`;
   }
   if (!sysId) return '';
   const svg = encodeURIComponent(sheetSVG(sysId, 400));

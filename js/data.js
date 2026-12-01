@@ -704,20 +704,28 @@ export const HOME = {
 export const IMAGES = {
   'vesalius-fabrica': { src: 'img/vesalius-fabrica.jpg', title_he: 'לוח מתוך "על מבנה גוף האדם"', by_he: 'אנדראס וסאליוס', by_en: 'Andreas Vesalius', year: 1543, page: 'https://commons.wikimedia.org/wiki/File:Vesalius_Fabrica_p190.jpg' },
   'harvey-veins': { src: 'img/harvey-veins.jpg', title_he: 'הניסוי בווריד החסום: הדם זורם רק לכיוון הלב', by_he: 'ויליאם הארווי', by_en: 'William Harvey', year: 1628, page: 'https://commons.wikimedia.org/wiki/File:William_Harvey_(1578-1657)_Venenbild.jpg' },
+  // From Wellcome Collection, marked public domain (Anat, 01.12.2026: "ציור ישן, עתיק, אומנות" on every plate, not the ink line).
+  'hist-nervous': { src: 'img/hist-nervous.jpg', title_he: 'המוח מהצד ומבסיסו, עם עצבי הגולגולת', by_he: 'אנדראס וסאליוס, לפי חיתוך עץ מ-1543', by_en: 'after Andreas Vesalius', year: 1543, page: 'https://wellcomecollection.org/works/njv3mjbp', lib_he: 'Wellcome Collection, נחלת הכלל' },
+  'hist-respiratory': { src: 'img/hist-respiratory.jpg', title_he: 'הריאות וקנה הנשימה', by_he: 'סטפן בלנקארט', by_en: 'Steven Blankaart', year: 1686, page: 'https://wellcomecollection.org/works/e5s58p87', lib_he: 'Wellcome Collection, נחלת הכלל' },
+  'hist-digestive': { src: 'img/hist-digestive.jpg', title_he: 'מערכת העיכול: הקיבה, הכבד והמעי', by_he: 'תחריט קו, אמן לא ידוע', by_en: 'line engraving', year: 1850, page: 'https://wellcomecollection.org/works/wk5cwqqg', lib_he: 'Wellcome Collection, נחלת הכלל' },
+  'hist-immune': { src: 'img/hist-immune.jpg', title_he: '"אבעבועות הפרה": הקריקטורה על החיסון הראשון', by_he: 'ג׳יימס גילריי', by_en: 'James Gillray', year: 1802, page: 'https://wellcomecollection.org/works/dsu7wxau', lib_he: 'Wellcome Collection, נחלת הכלל' },
+  'hist-urinary': { src: 'img/hist-urinary.jpg', title_he: 'הבטן הפתוחה: הכליות והמעי, לפי האלר', by_he: 'א״ז דפרט, לאנציקלופדיה של דידרו', by_en: 'A.-J. Defehrt, after Haller', year: 1762, page: 'https://wellcomecollection.org/works/ngavyjxq', lib_he: 'Wellcome Collection, נחלת הכלל' },
+  'hist-endocrine': { src: 'img/hist-endocrine.jpg', title_he: 'הריאות, קנה הנשימה ובלוטת התריס', by_he: 'סטפן בלנקארט', by_en: 'Steven Blankaart', year: 1686, page: 'https://wellcomecollection.org/works/rh6g46yj', lib_he: 'Wellcome Collection, נחלת הכלל' },
+  'hist-reproductive': { src: 'img/hist-reproductive.jpg', title_he: 'הרחם ההרה', by_he: 'ויליאם האנטר', by_en: 'William Hunter', year: 1774, page: 'https://wellcomecollection.org/works/ap6us7er', lib_he: 'Wellcome Collection, נחלת הכלל' },
   'snow-cholera-map': { src: 'img/snow-cholera-map.jpg', title_he: 'מפת הכולרה של רחוב ברוד', by_he: 'ג׳ון סנואו', by_en: 'John Snow', year: 1854, page: 'https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg' },
 };
 
 // Glance level for each system: one number that makes you stop, and the question still open.
 export const WONDERS = {
-  nervous: { big: '86', unit_he: 'מיליארד', line_he: 'תאי עצב במוח אחד', source_id: 'azevedo-2009', open_q_he: 'איך נוצרת תודעה מתוך רשת של תאים?' },
-  respiratory: { big: '½', unit_he: 'ליטר', line_he: 'אוויר נכנס בכל נשימה רגילה', source_id: 'guyton-2020', open_q_he: 'איך הריאה מבחינה, בכל נשימה, בין אוויר לבין חיידק?' },
+  nervous: { big: '86', unit_he: 'מיליארד', line_he: 'תאי עצב במוח אחד', source_id: 'azevedo-2009', image: 'hist-nervous', open_q_he: 'איך נוצרת תודעה מתוך רשת של תאים?' },
+  respiratory: { big: '½', unit_he: 'ליטר', line_he: 'אוויר נכנס בכל נשימה רגילה', source_id: 'guyton-2020', image: 'hist-respiratory', open_q_he: 'איך הריאה מבחינה, בכל נשימה, בין אוויר לבין חיידק?' },
   cardio: { big: '5', unit_he: 'ליטר בדקה', line_he: 'דם שהלב מזרים, במנוחה', source_id: 'guyton-2020', image: 'harvey-veins', open_q_he: 'איך שומר הלב על קצב, פעימה אחרי פעימה, עשרות שנים?' },
-  digestive: { big: '38', unit_he: 'טריליון', line_he: 'חיידקים בגוף, בערך כמספר התאים', source_id: 'sender-2016', open_q_he: 'מה בדיוק עושים בשבילנו החיידקים שבמעי?' },
+  digestive: { big: '38', unit_he: 'טריליון', line_he: 'חיידקים בגוף, בערך כמספר התאים', source_id: 'sender-2016', image: 'hist-digestive', open_q_he: 'מה בדיוק עושים בשבילנו החיידקים שבמעי?' },
   skeletal: { big: '206', unit_he: 'עצמות', line_he: 'בשלד של אדם בוגר, שנבנה ומתפרק כל החיים', source_id: 'gray-2020', image: 'vesalius-fabrica', open_q_he: 'איך יודעת העצם היכן להתחזק, לפי העומס שהיא נושאת?' },
-  immune: { big: '3.5–5', unit_he: 'מיליון', line_he: 'חיים בשנה, בזכות הזיכרון שחיסונים מלמדים', source_id: 'who-immunization', open_q_he: 'איך זוכרת מערכת החיסון פולש במשך עשרות שנים?' },
-  urinary: { big: '180', unit_he: 'ליטר', line_he: 'נוזל מסוננים בכליות בכל יממה', source_id: 'guyton-2020', open_q_he: 'איך יודעות הכליות כמה מים להשאיר בגוף, בכל רגע?' },
-  endocrine: { big: '0.5', unit_he: 'גרם', line_he: 'בלוטת יותרת המוח, שמכוונת את שאר הבלוטות', source_id: 'gray-2020', open_q_he: 'איך מתואמים עשרות הורמונים, בלי שמישהו מנהל אותם?' },
-  reproductive: { big: 'HPV', unit_he: '', line_he: 'נגיף אחד, ונגדו חיסון שמונע סרטן', source_id: 'who-cervical', open_q_he: 'למה רוב מקרי סרטן השד מופיעים בלי גורם סיכון מזוהה?' },
+  immune: { big: '3.5–5', unit_he: 'מיליון', line_he: 'חיים בשנה, בזכות הזיכרון שחיסונים מלמדים', source_id: 'who-immunization', image: 'hist-immune', open_q_he: 'איך זוכרת מערכת החיסון פולש במשך עשרות שנים?' },
+  urinary: { big: '180', unit_he: 'ליטר', line_he: 'נוזל מסוננים בכליות בכל יממה', source_id: 'guyton-2020', image: 'hist-urinary', open_q_he: 'איך יודעות הכליות כמה מים להשאיר בגוף, בכל רגע?' },
+  endocrine: { big: '0.5', unit_he: 'גרם', line_he: 'בלוטת יותרת המוח, שמכוונת את שאר הבלוטות', source_id: 'gray-2020', image: 'hist-endocrine', open_q_he: 'איך מתואמים עשרות הורמונים, בלי שמישהו מנהל אותם?' },
+  reproductive: { big: 'HPV', unit_he: '', line_he: 'נגיף אחד, ונגדו חיסון שמונע סרטן', source_id: 'who-cervical', image: 'hist-reproductive', open_q_he: 'למה רוב מקרי סרטן השד מופיעים בלי גורם סיכון מזוהה?' },
 };
 
 // Flags of today's countries (flag-icons, MIT), for every culture and place.
