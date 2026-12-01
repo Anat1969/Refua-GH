@@ -45,3 +45,5 @@
   :is(button, a.chip, a.btn, .tb-nav a, label.btn, .drop, .wonder-tile):hover { transform: none; }
 }
 @media print { :is(button, a.chip, a.btn, .tb-nav a, label.btn, .drop) { box-shadow: none !important; } }
+/* A chosen tab keeps white text on its ink, whatever a component's own colour says (the "ציר זמן" tab read ink on ink). */
+:is(.chip, .depth-tab, [role="tab"])[aria-selected="true"], :is(.chip, .tb-nav a)[aria-current="true"], .tb-nav a[aria-current="page"] { color: #fff !important; }
