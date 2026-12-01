@@ -102,6 +102,26 @@ const ok = (name, cond) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${name}`); i
   ok('nothing was sent from the page', sent.length === 0);
   ok('the address carries no values', !/\d/.test(new URL(page.url()).hash));
 
+  // The saved report of the example case, as a board (01.12.2026)
+  const dtb = page.locator('.dtb[data-r="2026-11-29"]');
+  ok('the saved report has a button with its date', (await dtb.innerText()).includes('29.11.2026'));
+  await dtb.click();
+  ok('the board opens, and the file view steps aside', await page.locator('#board').isVisible() && !(await page.locator('.focus').isVisible()));
+  ok('every test of the report has a card (36, the five shares in one bar)', (await page.locator('.tcard').count()) === 31 && (await page.locator('.mix').count()) === 1);
+  ok('the address names the report date only', new URL(page.url()).hash === '#r=2026-11-29');
+  ok('TSH is marked above the printed range', (await page.locator('#t-tsh .chip').innerText()).includes('מעל הטווח'));
+  ok('free T4 is marked below the printed range', (await page.locator('#t-ft4 .chip').innerText()).includes('מתחת לטווח'));
+  ok('LDL is marked against the desired value the lab wrote', (await page.locator('#t-ldl .chip').innerText()).includes('הערך הרצוי'));
+  ok('haemoglobin sits inside its range', (await page.locator('#t-hb .chip').innerText()).includes('בתוך הטווח'));
+  ok('a card with a range draws a gauge', (await page.locator('#t-hb svg.gauge').count()) === 1);
+  ok('the questions come from the marked tests', (await page.locator('.bqs li').count()) === 5);
+  const docs = await page.locator('.bdocs a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  ok('three source documents open from the board', docs.length === 3);
+  for (const d of docs) { const r = await page.request.get(`${BASE}/${d}`); ok(`source document ${d} is served`, r.ok()); }
+  await page.locator('#toFile').click();
+  ok('the report goes into the file for tracking', await page.locator('#dates .dt[data-date="2026-11-29"]').count() === 1 && !(await page.locator('#board').isVisible()));
+  await page.evaluate(() => localStorage.clear());
+
   // Phone
   const p2 = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await p2.goto(`${BASE}/lab/records.html`); await p2.waitForFunction(() => document.body.dataset.ready === '1');
