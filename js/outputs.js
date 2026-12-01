@@ -360,7 +360,7 @@ async function onClick(e) {
     state.busy = true; state.msg = 'שומר...'; paint();
     const r = await addOutput(o);
     state.busy = false;
-    if (r.ok) { state.saved = [r.out, ...state.saved]; state.draft = null; state.msg = 'נוסף לאפליקציה, ויופיע גם במגזין "חוט".'; location.hash = `v=creations&o=${r.out.id}`; return; }
+    if (r.ok) { state.saved = uniq([r.out, ...state.saved]); state.draft = null; state.msg = 'נוסף לאפליקציה, ויופיע גם במגזין "חוט".'; location.hash = `v=creations&o=${r.out.id}`; return; }
     if (r.local) { state.saved = [r.local, ...state.saved]; state.draft = null; }
     state.msg = r.error; return paint();
   }
@@ -371,12 +371,15 @@ async function onClick(e) {
 }
 
 /** נקרא מ-app.js בכל מעבר לדף התוצרים */
+// One card per output, even when the cloud list arrives after a save made in the meantime.
+const uniq = (xs) => [...new Map(xs.map((x) => [x.id, x])).values()];
+
 export function mountOutputs(el, o) {
   if (host !== el) {
     host = el;
     el.addEventListener('click', onClick);
     el.addEventListener('change', (e) => { if (e.target.matches('[data-ft]')) { state.topic = e.target.value; } });
-    flushPending().finally(() => loadOutputs().then((xs) => { state.saved = xs; state.loaded = true; paint(); }));
+    flushPending().finally(() => loadOutputs().then((xs) => { state.saved = uniq([...state.saved, ...xs]); state.loaded = true; paint(); }));
   }
   selId = o === 'outputs' ? '' : o;
   if (selId) state.draft = null;

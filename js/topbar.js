@@ -7,7 +7,7 @@ export const NAV = [
   ['records', 'lab/records.html', 'בדיקות', 'בדיקות'],
   ['history', '#s=cardio&v=history', 'גילויים', 'גילויים'],
   ['sources', '#s=cardio&v=sources', 'מקורות', 'מקורות'],
-  ['creations', '#s=cardio&v=creations', 'יצירות', 'יצירות'],
+  ['creations', '#s=cardio&v=creations', 'כתבות', 'כתבות'],
 ];
 
 const CSS = `

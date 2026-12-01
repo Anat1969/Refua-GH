@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מסמך לביקור | רפואה</title>
+<meta name="description" content="בדיקות הדם בעמוד A4: השאלות לרופא עם ההסבר והנתונים, וכל הבדיקות ברמזור.">
+<meta name="robots" content="noindex">
+<base href="../">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #16202b; --graphite: #4f5965; --hair: #dfe3e8; --plate: #f6f1e7; --marker: #fff0a0; --mist: #f3f4f6;
+  --sans: 'IBM Plex Sans Hebrew', Arial, sans-serif; --mono: 'IBM Plex Mono', monospace; --display: 'Frank Ruhl Libre', serif; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { font-family: var(--sans); color: var(--ink); background: #e9ebee; direction: rtl; }
+.n { font-family: var(--mono); direction: ltr; unicode-bidi: isolate; }
+.ic { vertical-align: -3px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 14px 16px 0; }
+.bar .btn { font: inherit; font-size: 15px; border: 0; cursor: pointer; padding: 9px 16px; background: #fff; color: var(--ink); text-decoration: none; display: inline-flex; gap: 8px; align-items: center;
+  box-shadow: 0 1px 0 rgba(22,32,43,.08), 0 3px 10px rgba(22,32,43,.18); transition: box-shadow .15s, background .15s; }
+.bar .btn:hover { box-shadow: 0 2px 0 rgba(22,32,43,.08), 0 6px 18px rgba(22,32,43,.26); }
+.bar .btn.solid { background: var(--ink); color: #fff; }
+.bar small { width: 100%; text-align: center; color: var(--graphite); font-size: 13px; }
+/* A4 sheet: 210 × 297 mm */
+.sheet { width: 210mm; min-height: 297mm; margin: 16px auto; background: #fff; padding: 11mm 14mm 13mm; box-shadow: 0 4px 24px rgba(22,32,43,.15); position: relative; display: flex; flex-direction: column; }
+.sheet header { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; border-bottom: 2.5px solid var(--ink); padding-bottom: 6px; }
+.sheet .k { font-size: 10.5pt; color: var(--graphite); }
+.sheet h1 { margin: 2px 0 0; font-family: var(--display); font-weight: 900; font-size: 25pt; line-height: 1.05; }
+.sheet h2 { margin: 9px 0 4px; font-family: var(--display); font-weight: 900; font-size: 15pt; }
+.who { text-align: left; font-size: 10pt; color: var(--graphite); line-height: 1.5; }
+.lights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--hair); margin-top: 8px; }
+.lights div { background: #fff; padding: 5px 8px; border-top: 4px solid var(--lt); font-size: 9.5pt; color: var(--graphite); }
+.lights b { display: block; font-family: var(--mono); font-size: 16pt; font-weight: 500; color: var(--lt); line-height: 1.1; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-inline-end: 4px; vertical-align: 0; }
+.qs { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 5px; counter-reset: q; }
+.q { border-inline-start: 5px solid var(--lt); padding: 5px 9px 6px; background: #fafbfc; counter-increment: q; break-inside: avoid; }
+.q .qt { font-size: 11pt; font-weight: 700; line-height: 1.4; }
+.q .qt::before { content: counter(q) ". "; font-family: var(--mono); }
+.q.star .qt { background: var(--marker); box-shadow: 0 0 0 3px var(--marker); }
+.q .data { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: 9.5pt; color: var(--graphite); margin-top: 3px; }
+.q .data b { font-family: var(--mono); font-size: 12pt; color: var(--lt); font-weight: 500; }
+.q .why { margin: 1px 0 0; font-size: 9pt; line-height: 1.45; }
+.q .ctx { margin: 2px 0 0; font-size: 9pt; line-height: 1.45; padding: 2px 6px; background: var(--plate); }
+.q .star-tag { font-size: 8.5pt; font-weight: 600; background: var(--marker); padding: 0 5px; margin-inline-start: 6px; }
+.gauge { display: inline-block; vertical-align: middle; direction: ltr; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; margin-top: 4px; }
+th { text-align: right; font-weight: 600; font-size: 8.5pt; color: var(--graphite); border-bottom: 1.5px solid var(--ink); padding: 3px 5px; }
+td { padding: 1.5px 5px; border-bottom: 1px solid #eceef1; vertical-align: middle; }
+tr.g td { font-weight: 700; font-size: 9.5pt; padding-top: 6px; border-bottom: 1.5px solid var(--tc); color: var(--tc); }
+td .code { font-family: var(--mono); font-size: 8pt; color: var(--graphite); margin-inline-start: 4px; }
+td.v { font-family: var(--mono); direction: ltr; text-align: left; white-space: nowrap; }
+td.r { font-family: var(--mono); font-size: 8.5pt; color: var(--graphite); white-space: nowrap; }
+tr.hot td.v { font-weight: 600; }
+tr.star td:first-child { background: var(--marker); }
+.foot { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--hair); font-size: 8pt; color: var(--graphite); line-height: 1.45; }
+.pg { position: absolute; bottom: 6mm; left: 15mm; font-family: var(--mono); font-size: 8pt; color: var(--graphite); }
+.key { font-size: 9pt; color: var(--graphite); margin: 6px 0 0; }
+@media (max-width: 820px) {
+  .sheet { width: auto; min-height: 0; margin: 12px 8px; padding: 18px 14px; }
+  .lights { grid-template-columns: repeat(2, 1fr); }
+  .who { text-align: right; }
+  .sheet header { flex-wrap: wrap; }
+  table { font-size: 11px; }
+}
+@media print {
+  @page { size: A4; margin: 0; }
+  body { background: #fff; }
+  .bar, .tb { display: none !important; }
+  .sheet { margin: 0; box-shadow: none; width: 210mm; height: 297mm; min-height: 0; overflow: hidden; break-after: page; }
+  .sheet:last-child { break-after: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<main id="doc"></main>
+<script type="module">
+import { mountTopbar } from './js/topbar.js';
+import { LABS, LAB_GROUPS, LAB_SOURCES } from './js/labs.js';
+import { CASES } from './js/case.js';
+import { status, light, LIGHT, RANK, lightText, rangeText, TOPIC, icon } from './js/lablight.js';
+if (!matchMedia('print').matches) mountTopbar('records');
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmtDate = (d) => d.split('-').reverse().join('.');
+const GROUP = Object.fromEntries(LAB_GROUPS.map((g) => [g.id, g]));
+const byId = Object.fromEntries(LABS.map((t) => [t.id, { ...GROUP[t.g], ...t }]));
+const CASE = CASES.find((c) => c.id === 'anat');
+const date = new URLSearchParams(location.search).get('r') || CASE.labs[CASE.labs.length - 1].date;
+const rep = CASE.labs.find((r) => r.date === date) || CASE.labs[CASE.labs.length - 1];
+const vals = rep.values;
+const ids = Object.keys(vals).filter((id) => byId[id]);
+const ORDER = ['blood', 'defense', 'clot', 'liver', 'fats', 'hormones', 'kidney', 'sugar', 'inflam', 'tumor'];
+const dot = (lt) => `<i class="dot" style="background:${LIGHT[lt].c}"></i>`;
+const same = (t) => t.he === t.alias[0] || t.alias[0].startsWith(t.he + ' ') || t.alias[0].startsWith(t.he);
+const nameOf = (t) => (same(t) ? t.alias[0] : `${t.he} (${t.alias[0]})`);
+const rangeHtml = (x) => (x.lo != null ? `<span class="n">${x.lo}</span> עד <span class="n">${x.hi}</span>` : x.want ? `${x.want[0] === '<' ? 'קטן מ-' : 'גדול מ-'}<span class="n">${x.want[1]}</span>` : '-');
+
+// The questions the owner marked as important (yellow). Red tests start marked; a click changes it. Kept on this device only.
+const KEY = 'refua.star';
+let star = {}; try { star = JSON.parse(localStorage.getItem(KEY) || '{}')[rep.date] || {}; } catch { /* private mode */ }
+const isStar = (id) => star[id] ?? light(vals[id]) === 'red';
+
+// What the case itself already knows that belongs next to a question: the PET-CT line about the same organ.
+const petLine = (spot) => CASE.pet?.spots.find((s) => s.id === spot)?.said_he.replace(/\*\*/g, '');
+const V = (id) => `<span class="n">${vals[id]?.v} ${esc(vals[id]?.unit || '')}</span>`;
+const CONTEXT = {
+  tsh: () => `נבדק יחד עם T4 חופשי: ${V('ft4')}, ${lightText(vals.ft4)}. ב-PET-CT מ-<span class="n">${CASE.pet?.date_he}</span>: ${esc(petLine('thyroid'))}`,
+  ft4: () => `נבדק יחד עם TSH: ${V('tsh')}, ${lightText(vals.tsh)}. ההורמון של יותרת המוח וההורמון של בלוטת התריס נקראים יחד.`,
+  ldl: () => `בדוח: כולסטרול כללי ${V('chol')}, HDL ${V('hdl')}, טריגליצרידים ${V('tg')}. ה-LDL מחושב מהם, ולא נמדד ישירות.`,
+  chol: () => `ה-HDL (${V('hdl')}) בערך הרצוי שבדוח, גדול מ-<span class="n">40</span>. ה-LDL (${V('ldl')}) מעל הערך הרצוי שלו, קטן מ-<span class="n">100</span>.`,
+  wbc: () => `הספירה לפי סוגים: נויטרופילים ${V('neuta')}, לימפוציטים ${V('lyma')}, מונוציטים ${V('monoa')}.`,
+  neuta: () => `סך תאי הדם הלבנים ${V('wbc')}, גם הוא בטווח וקרוב לגבול התחתון.`,
+};
+const QUESTION = {
+  tsh: 'ה-TSH גבוה פי 3.8 מהגבול העליון, וה-T4 החופשי מתחת לטווח. מה זה אומר על בלוטת התריס שלי, והאם זה קשור למה שנכתב ב-PET-CT?',
+  ft4: 'ה-T4 החופשי מתחת לטווח שבדוח. האם צריך בדיקה נוספת או מעקב, ומתי?',
+  chol: 'הכולסטרול הכללי מעל הערך הרצוי שבדוח. האם זה משנה משהו אצלי בתקופה הזו?',
+  ldl: 'ה-LDL מעל הערך הרצוי שבדוח. האם זה משנה משהו אצלי בתקופה הזו, ומתי לבדוק שוב?',
+  wbc: 'תאי הדם הלבנים בטווח, קרוב לגבול התחתון. האם זה צפוי אצלי, וצריך לעקוב?',
+  neuta: 'הנויטרופילים בטווח, קרוב לגבול התחתון. האם זה צפוי אצלי, וצריך לעקוב?',
+};
+const qOf = (id) => QUESTION[id] || `${nameOf(byId[id])}: ${vals[id].v} ${vals[id].unit}, ${lightText(vals[id])}. מה זה אומר אצלי?`;
+
+function gauge(x, w = 150) {
+  if (x.lo == null && !x.want) return '';
+  const h = 18; const L = 4; const R = w - 4; const Y = 10;
+  let d0; let d1; let b0; let b1;
+  if (x.lo != null) { const sp = x.hi - x.lo; d0 = x.lo === 0 ? 0 : Math.max(0, x.lo - sp * 0.45); d1 = x.hi + sp * 0.45; b0 = x.lo; b1 = x.hi; }
+  else { const t = x.want[1]; d0 = 0; d1 = Math.max(t * 2, x.v * 1.25); [b0, b1] = x.want[0] === '<' ? [0, t] : [t, d1]; }
+  const px = (v) => L + ((Math.min(Math.max(v, d0), d1) - d0) / (d1 - d0)) * (R - L);
+  const lt = light(x);
+  return `<svg class="gauge" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect x="${L}" y="${Y - 4}" width="${R - L}" height="8" fill="#f8e1df"/><rect x="${px(b0)}" y="${Y - 4}" width="${px(b1) - px(b0)}" height="8" fill="#e3f1e6" stroke="#16202b" stroke-width=".8"/><circle cx="${px(x.v)}" cy="${Y}" r="4.5" fill="${LIGHT[lt].c}" stroke="#fff" stroke-width="1.5"/></svg>`;
+}
+
+function render() {
+  const ask = ids.filter((id) => ['red', 'amber'].includes(light(vals[id])))
+    .sort((a, b) => (isStar(b) - isStar(a)) || (RANK[light(vals[a])] - RANK[light(vals[b])]));
+  const cnt = (lt) => ids.filter((id) => light(vals[id]) === lt).length;
+  const head = (title, k) => `<header><div><div class="k">${k}</div><h1>${title}</h1></div><div class="who"><b>${esc(CASE.name_he)}</b><br>בדיקות דם מ-<span class="n">${fmtDate(rep.date)}</span>, <span class="n">${rep.time}</span><br>${esc(rep.lab_he)}</div></header>`;
+  const foot = (n) => `<p class="foot">הדף מתרגם את שפת הדוח לשפת הגוף, ולא מסיק ממנו. האפליקציה לא מאבחנת ולא מטפלת. הטווחים והערכים הרצויים הם של המעבדה, כפי שהודפסו. הצבע: ירוק בתוך הטווח, צהוב קרוב לגבול או לא בערך הרצוי, אדום מחוץ לטווח, אפור בלי טווח בדוח. ההסברים: MedlinePlus. הוכן ב-<span class="n">${fmtDate(new Date().toISOString().slice(0, 10))}</span> באפליקציה "רפואה".</p><span class="pg">${n}/2</span>`;
+
+  const page1 = `<section class="sheet">
+    ${head('שאלות לרופא', 'רפואה · מסמך לביקור')}
+    <div class="lights">${['red', 'amber', 'green', 'gray'].map((lt) => `<div style="--lt:${LIGHT[lt].c}"><b>${cnt(lt)}</b>${{ red: 'מחוץ לטווח', amber: 'קרוב לגבול, או לא ברצוי', green: 'בתוך הטווח', gray: 'בלי טווח בדוח' }[lt]}</div>`).join('')}</div>
+    <h2>השאלות, החשובות קודם</h2>
+    <ol class="qs">${ask.map((id) => { const x = vals[id]; const t = byId[id]; const lt = light(x); return `<li class="q${isStar(id) ? ' star' : ''}" style="--lt:${LIGHT[lt].c}">
+      <div class="qt">${esc(qOf(id))}${isStar(id) ? '<span class="star-tag">חשוב</span>' : ''}</div>
+      <div class="data">${dot(lt)}<span>${esc(nameOf(t))}</span><b>${x.v}</b><span class="n">${esc(x.unit)}</span><span>${x.want ? 'רצוי' : 'טווח'}: ${rangeHtml(x)}</span>${gauge(x)}<span>${esc(lightText(x))}</span></div>
+      <p class="why"><b>מה הבדיקה מודדת:</b> ${esc(t.what)} <b>על מה זה משפיע:</b> ${esc(t.does)}</p>
+      ${CONTEXT[id] ? `<p class="ctx">${CONTEXT[id]()}</p>` : ''}
+    </li>`; }).join('')}
+      <li class="q" style="--lt:#8a9099"><div class="qt">האם יש בדיקה שכדאי לחזור עליה, ומתי?</div></li></ol>
+    ${foot(1)}</section>`;
+
+  const groups = ORDER.filter((g) => ids.some((id) => byId[id].g === g));
+  const page2 = `<section class="sheet">
+    ${head('כל הבדיקות ברמזור', 'רפואה · מסמך לביקור')}
+    <table><thead><tr><th>בדיקה</th><th>ערך</th><th>טווח או רצוי, בלשון הדוח</th><th>רמזור</th></tr></thead><tbody>
+    ${groups.map((g) => `<tr class="g" style="--tc:${TOPIC[g]?.c || '#16202b'}"><td colspan="4">${icon(TOPIC[g]?.icon, 14)} ${esc(GROUP[g].he)}</td></tr>${LABS.filter((t) => t.g === g && vals[t.id]).map((t) => { const x = vals[t.id]; const lt = light(x); return `<tr class="${lt === 'red' || lt === 'amber' ? 'hot' : ''}${isStar(t.id) && (lt === 'red' || lt === 'amber') ? ' star' : ''}"><td>${esc(same(t) ? t.alias[0] : byId[t.id].he)}${same(t) ? '' : `<span class="code">${esc(t.alias[0])}</span>`}</td><td class="v" style="color:${lt === 'green' || lt === 'gray' ? 'inherit' : LIGHT[lt].c}">${x.v} <small>${esc(x.unit)}</small></td><td class="r">${rangeHtml(x)}</td><td>${dot(lt)}${esc(lightText(x))}</td></tr>`; }).join('')}`).join('')}
+    </tbody></table>
+    <p class="key">מסמכי המקור, כפי שהודפסו: ${rep.docs.map((d) => esc(d.he)).join(', ')}. באפליקציה: בדיקות, ${fmtDate(rep.date)}.</p>
+    ${foot(2)}</section>`;
+  document.getElementById('doc').innerHTML = page1 + page2;
+  document.body.dataset.ready = '1';
+}
+
+document.getElementById('bar').innerHTML = `
+  <button class="btn solid" id="print">${icon('print')}הדפסה או שמירה כ-PDF</button>
+  <a class="btn" href="lab/records.html#r=${rep.date}">${icon('back')}חזרה לבדיקות</a>
+  <small>השאלות המסומנות בצהוב באות ראשונות. את הסימון משנים בדף הבדיקות, ליד כל שאלה.</small>`;
+document.getElementById('print').addEventListener('click', () => window.print());
+render();
+</script>
+</body>
+</html>
