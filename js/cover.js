@@ -66,8 +66,8 @@ const CONFIG = {
   goal: `**להבין מערכות, לא לאבחן:** ${SYSTEMS.length} מערכות, ${DISEASES.length} מחלות ו-${TIMELINE.length} גילויים, וכל משפט עם מקור ושכבה.`,
   open: { label: 'פתיחה', href: '#v=intro' },
   video: {
-    src: 'https://ktqmwpbzcnzkhjskqisy.supabase.co/storage/v1/object/public/aoa-media/app-1793620800000/demo-1796166696662.mp4',
-    poster: 'https://ktqmwpbzcnzkhjskqisy.supabase.co/storage/v1/object/public/aoa-media/app-1793620800000/demo-poster-1794559405207.jpg',
+    src: 'https://ktqmwpbzcnzkhjskqisy.supabase.co/storage/v1/object/public/aoa-media/app-1793620800000/demo-1796201221563.mp4',
+    poster: 'https://ktqmwpbzcnzkhjskqisy.supabase.co/storage/v1/object/public/aoa-media/app-1793620800000/demo-poster-1796201221563.jpg',
   },
   share: { title: 'רפואה: גוף, מחלה, בריאות', text: 'הגוף כעיר של רשתות: אטלס של גילויים, מה ידוע, מה נאמר, ובמה רק מאמינים.' },
   credit: 'בהשראת אנדראס וסאליוס, De humani corporis fabrica, 1543. לא מאבחנת ולא מטפלת.',
