@@ -52,6 +52,7 @@ export async function mountAtlas(host, systems, { selected, onPick, reduced }) {
       <div class="b3-tip" hidden></div>
       <div class="b3-pin" hidden><b></b><i></i></div>
     </div>
+    <ol class="b3-key" aria-label="מה מסומן בגוף"></ol>
     <section class="b3-card" aria-live="polite"></section>
     <div class="atlas-foot">
       <div class="b3-tools" role="group" aria-label="מראה, תנועה וחתך">
@@ -372,7 +373,7 @@ export async function mountAtlas(host, systems, { selected, onPick, reduced }) {
   const QUADS = { uo: 'חיצוני־עליון', lo: 'חיצוני־תחתון', ui: 'פנימי־עליון', li: 'פנימי־תחתון' };
   const num = (v) => { const n = parseFloat(String(v ?? '').replace(/[<>≤~\s]/g, '').replace(',', '.')); return Number.isFinite(n) ? n : null; };
   const lt = (v) => /[<≤]/.test(String(v ?? ''));
-  const mmHe = (v) => (num(v) !== null ? `${lt(v) ? 'פחות מ-' : ''}<span class="num">${num(v)}</span> מ״מ` : '');
+  const mmHe = (v) => (num(v) !== null ? `${lt(v) ? 'פחות מ־' : ''}<span class="num">${num(v)}</span> מ״מ` : '');
   let cs = null; // { id, report, view, group, parts: { spec, nodes, piece }, tags: [] }
   const ell = (a, b, c, mat, seg = 40) => { const g = new THREE.SphereGeometry(1, seg, Math.round(seg * 0.66)); g.scale(a, b, c); g.computeVertexNormals(); return new THREE.Mesh(g, mat); };
   const lineOf = (p, q) => new THREE.Line(new THREE.BufferGeometry().setFromPoints([p, q]), new THREE.LineBasicMaterial({ color: look === 'tissue' ? '#ffffff' : INK, clippingPlanes: [cut] }));
@@ -394,11 +395,16 @@ export async function mountAtlas(host, systems, { selected, onPick, reduced }) {
   function clearCase() {
     if (!cs) return;
     body.remove(cs.group); cs.group.traverse((o) => { o.geometry?.dispose(); if (o.material?.dispose) o.material.dispose(); });
-    cs.tags.forEach((t) => t.el.remove()); cs = null;
+    cs.tags.forEach((t) => { t.el.remove(); t.row.remove(); }); cs = null;
   }
+  // A finding is a small numbered point on the body; its words live in the key beside the stage, never on the body (Anat, 06.12.2026).
+  const keyEl = $('.b3-key');
   function caseTag(html, pos, views, cls = '') {
-    const el = document.createElement('div'); el.className = `b3-tag ${cls}`; el.innerHTML = html; stage.appendChild(el);
-    cs.tags.push({ el, pos, views });
+    const el = document.createElement('span'); el.className = `b3-dot ${cls}`; el.setAttribute('aria-hidden', 'true'); stage.appendChild(el);
+    const row = document.createElement('li'); row.className = `b3-krow ${cls}`; row.innerHTML = `<i class="b3-dot ${cls}"></i><span>${html}</span>`; keyEl.appendChild(row);
+    row.addEventListener('pointerenter', () => el.classList.add('hot-on'));
+    row.addEventListener('pointerleave', () => el.classList.remove('hot-on'));
+    cs.tags.push({ el, row, pos, views });
   }
   function buildCase(c) {
     clearCase();
@@ -476,8 +482,8 @@ export async function mountAtlas(host, systems, { selected, onPick, reduced }) {
       caseTag(`<b>זקיף ${i + 1}</b> · ${num(met) ? `גרורה <span class="num">${num(met)}</span> מ״מ` : 'בלי גרורה'}`, g.position.clone().add(new THREE.Vector3(s * 4, 0, num(la) / 2 + 5)), ['nodes']);
     });
     const hLine = h ? `שעה ${h}${QUADS[R.quad] ? `, ${QUADS[R.quad]}` : ''}${R.near === 'retro' ? ', מאחורי העטרה' : ''}` : 'המיקום בתוך השד לא נכתב בדוח';
-    caseTag(`<b>כריתה חלקית, שד ${R.side === 'R' ? 'ימין' : 'שמאל'}</b><small>${hLine}</small>`, spec.position.clone().add(new THREE.Vector3(0, -half.y, half.z + 26)), ['body'], 'pin');
-    if (nodes.children.length) caseTag(`<b>${nodes.children.length === 1 ? 'בלוטת זקיף' : `${nodes.children.length} בלוטות זקיף`}, בית השחי</b><small>מיקום מייצג</small>`, site.clone().add(new THREE.Vector3(s * 8, -6, 30)), ['body'], 'pin');
+    caseTag(`<b>כריתה חלקית, שד ${R.side === 'R' ? 'ימין' : 'שמאל'}</b><small>${hLine}</small>`, spec.position.clone().add(new THREE.Vector3(0, -half.y, 0)), ['body'], 'pin');
+    if (nodes.children.length) caseTag(`<b>${nodes.children.length === 1 ? 'בלוטת זקיף' : `${nodes.children.length} בלוטות זקיף`}, בית השחי</b><small>מיקום מייצג</small>`, site.clone(), ['body'], 'pin');
     cs.parts.spec.userData.inBody = !!h;
     spec.visible = !!h;
     // the PET-CT after the operation: what lit up, where the report wrote it
@@ -485,8 +491,8 @@ export async function mountAtlas(host, systems, { selected, onPick, reduced }) {
       cs.pet = c.pet;
       const pet = new THREE.Group(); cs.group.add(pet); cs.parts.pet = pet;
       const blob = (r, pos, heat, rim = 0) => { const m = ell(r, r, r, new THREE.MeshBasicMaterial(), 28); m.userData.heat = heat; m.userData.rim = rim; m.position.copy(pos); m.renderOrder = 12; m.raycast = () => {}; pet.add(m); };
-      // a label stands beside the body, at the height of what it names, and a thin line joins them
-      const lead = (html, at, side, cls) => { const to = new THREE.Vector3(side * 250, at.y, at.z); const l = lineOf(at, to); l.material.depthTest = false; l.material.transparent = true; l.material.opacity = 0.55; l.renderOrder = 13; pet.add(l); caseTag(html, to, ['pet'], cls); cs.tags[cs.tags.length - 1].from = at.clone(); };
+      // each finding: a numbered point where it is, and its words in the key
+      const lead = (html, at, side, cls) => caseTag(html, at.clone(), ['pet'], cls);
       const PLACE = {
         'breast-med': () => new THREE.Vector3(nip.x - s * 28, nip.y + 32, nip.z - 2),
         axilla: () => site.clone(),
@@ -531,17 +537,18 @@ export async function mountAtlas(host, systems, { selected, onPick, reduced }) {
   const tagV = new THREE.Vector3();
   function placeTags() {
     if (!cs) return;
-    const r = stage.getBoundingClientRect(); const live = [];
+    const r = stage.getBoundingClientRect(); const live = []; let n = 0;
     for (const t of cs.tags) {
+      t.row.hidden = t.el.hidden;
       if (t.el.hidden) continue;
+      const k = String(++n); if (t.el.textContent !== k) { t.el.textContent = k; t.row.firstChild.textContent = k; }
       tagV.copy(t.pos); body.localToWorld(tagV); tagV.project(camera);
       t.x = (tagV.x * 0.5 + 0.5) * r.width; t.y = (-tagV.y * 0.5 + 0.5) * r.height; t.el.style.visibility = tagV.z > 1 ? 'hidden' : 'visible'; live.push(t);
-      // a label on a leader line stands clear of the body: it hangs from the outer end of its line
-      if (t.from) { tagV.copy(t.from); body.localToWorld(tagV); tagV.project(camera); t.x += (t.x >= (tagV.x * 0.5 + 0.5) * r.width ? 1 : -1) * (t.el.offsetWidth / 2 + 4); }
     }
+    // two points that fall on each other step apart a little, so both numbers can be read
     live.sort((p, q) => p.y - q.y);
-    for (let i = 0; i < live.length; i++) for (let j = 0; j < i; j++) { const p = live[j], q = live[i]; const bw = (p.el.offsetWidth + q.el.offsetWidth) / 2 + 6, bh = (p.el.offsetHeight + q.el.offsetHeight) / 2 + 3; if (Math.abs(p.x - q.x) < bw && q.y - p.y < bh) q.y = p.y + bh; }
-    for (const t of live) { const hw = t.el.offsetWidth / 2 + 4; t.el.style.left = `${Math.min(r.width - hw, Math.max(hw, t.x))}px`; t.el.style.top = `${Math.max(14, t.y)}px`; }
+    for (let i = 0; i < live.length; i++) for (let j = 0; j < i; j++) { const p = live[j], q = live[i]; if (Math.abs(p.x - q.x) < 20 && Math.abs(q.y - p.y) < 20) q.x = p.x + (q.x >= p.x ? 20 : -20); }
+    for (const t of live) { t.el.style.left = `${Math.min(r.width - 12, Math.max(12, t.x))}px`; t.el.style.top = `${Math.min(r.height - 12, Math.max(12, t.y))}px`; }
   }
   const PAD = { skeletal: 0.7, cardio: 1.15, immune: 1.02, reproductive: 2.2, urinary: 1.5, endocrine: 1.3 };
   const padOf = (id) => (id === 'reproductive' && sex === 'f' ? 0.95 : PAD[id] || 0.82);
