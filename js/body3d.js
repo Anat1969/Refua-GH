@@ -48,17 +48,24 @@ export async function mountAtlas(host, systems, { selected, onPick, reduced }) {
 
   host.innerHTML = `
     <div class="atlas-labels" role="group" aria-label="מערכות בגוף">${systems.map((s) => `<button class="atlas-label press-soft" data-id="${s.id}" aria-pressed="false">${sysIcon(s.id, 14)}${esc(s.short_he || s.name_he)}</button>`).join('')}</div>
-    <div class="b3-tools" role="group" aria-label="מראה, תנועה וחתך">
-      <div class="b3-seg"><button data-b3-look="ink">דיו</button><button data-b3-look="tissue">רקמה</button></div>
-      <div class="b3-seg"><button class="b3-move" data-b3-move aria-pressed="false" title="הנפשת התנועה שבתוך הגוף">תנועה</button></div>
-      <label class="b3-cut"><span>חתך</span><input type="range" min="0" max="100" value="0" aria-label="חתך מלפנים לאחור"></label>
+    <div class="atlas-view">
+      <div class="b3-tip" hidden></div>
+      <div class="b3-pin" hidden><b></b><i></i></div>
     </div>
-    <div class="b3-tip" hidden></div>
-    <div class="b3-pin" hidden><b></b><i></i></div>
     <section class="b3-card" aria-live="polite"></section>
-    <p class="b3-credit"><a href="${MODEL_CREDIT.url}" target="_blank" rel="noopener">${esc(MODEL_CREDIT.he)}</a></p>
+    <div class="atlas-foot">
+      <div class="b3-tools" role="group" aria-label="מראה, תנועה וחתך">
+        <div class="b3-seg"><button data-b3-look="ink">דיו</button><button data-b3-look="tissue">רקמה</button></div>
+        <div class="b3-seg"><button class="b3-move" data-b3-move aria-pressed="false" title="הנפשת התנועה שבתוך הגוף">תנועה</button></div>
+        <label class="b3-cut"><span>חתך</span><input type="range" min="0" max="100" value="0" aria-label="חתך מלפנים לאחור"></label>
+      </div>
+      <p class="b3-credit"><a href="${MODEL_CREDIT.url}" target="_blank" rel="noopener">${esc(MODEL_CREDIT.he)}</a></p>
+    </div>
     <p class="atlas-wait">טוען את הגוף…</p>`;
   const $ = (s) => host.querySelector(s);
+  // The view holds only the body and what points into it; labels, tools and the card live around it, never on it (Anat, 06.12.2026).
+  const stage = $('.atlas-view');
+  stage.appendChild($('.atlas-wait'));
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -67,7 +74,7 @@ export async function mountAtlas(host, systems, { selected, onPick, reduced }) {
   renderer.localClippingEnabled = true;
   renderer.domElement.className = 'atlas-canvas';
   renderer.domElement.setAttribute('aria-hidden', 'true');
-  host.prepend(renderer.domElement);
+  stage.prepend(renderer.domElement);
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -351,13 +358,6 @@ export async function mountAtlas(host, systems, { selected, onPick, reduced }) {
     const half = THREE.MathUtils.degToRad(camera.fov / 2);
     const dist = (r / Math.sin(Math.min(half, Math.atan(Math.tan(half) * camera.aspect)))) * pad;
     const to = { t: c, p: c.clone().add(new THREE.Vector3(...dirv).normalize().multiplyScalar(dist)) };
-    // While it moves, the caption card sits at the left of the stage: slide the view so what moves sits in the free part.
-    if (moving && !whole && carriers !== undefined && carrierSpecs().length) {
-      const cam = camera.clone(); cam.position.copy(to.p); cam.up.set(0, 1, 0); cam.lookAt(to.t); cam.updateMatrixWorld();
-      const right = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion);
-      const off = right.multiplyScalar(dist * Math.tan(half) * camera.aspect * -0.3);
-      to.t.add(off); to.p.add(off);
-    }
     camera.near = dist / 60; camera.far = dist * 30; camera.updateProjectionMatrix();
     if (reduced || !fly && camera.position.lengthSq() === 0) { controls.target.copy(to.t); camera.position.copy(to.p); request(); return; }
     fly = { t0: performance.now(), from: { t: controls.target.clone(), p: camera.position.clone() }, to };
@@ -397,7 +397,7 @@ export async function mountAtlas(host, systems, { selected, onPick, reduced }) {
     cs.tags.forEach((t) => t.el.remove()); cs = null;
   }
   function caseTag(html, pos, views, cls = '') {
-    const el = document.createElement('div'); el.className = `b3-tag ${cls}`; el.innerHTML = html; host.appendChild(el);
+    const el = document.createElement('div'); el.className = `b3-tag ${cls}`; el.innerHTML = html; stage.appendChild(el);
     cs.tags.push({ el, pos, views });
   }
   function buildCase(c) {
@@ -531,7 +531,7 @@ export async function mountAtlas(host, systems, { selected, onPick, reduced }) {
   const tagV = new THREE.Vector3();
   function placeTags() {
     if (!cs) return;
-    const r = host.getBoundingClientRect(); const live = [];
+    const r = stage.getBoundingClientRect(); const live = [];
     for (const t of cs.tags) {
       if (t.el.hidden) continue;
       tagV.copy(t.pos); body.localToWorld(tagV); tagV.project(camera);
@@ -541,7 +541,7 @@ export async function mountAtlas(host, systems, { selected, onPick, reduced }) {
     }
     live.sort((p, q) => p.y - q.y);
     for (let i = 0; i < live.length; i++) for (let j = 0; j < i; j++) { const p = live[j], q = live[i]; const bw = (p.el.offsetWidth + q.el.offsetWidth) / 2 + 6, bh = (p.el.offsetHeight + q.el.offsetHeight) / 2 + 3; if (Math.abs(p.x - q.x) < bw && q.y - p.y < bh) q.y = p.y + bh; }
-    for (const t of live) { const hw = t.el.offsetWidth / 2 + 4; t.el.style.left = `${Math.min(r.width - hw, Math.max(hw, t.x))}px`; t.el.style.top = `${Math.max(64, t.y)}px`; }
+    for (const t of live) { const hw = t.el.offsetWidth / 2 + 4; t.el.style.left = `${Math.min(r.width - hw, Math.max(hw, t.x))}px`; t.el.style.top = `${Math.max(14, t.y)}px`; }
   }
   const PAD = { skeletal: 0.7, cardio: 1.15, immune: 1.02, reproductive: 2.2, urinary: 1.5, endocrine: 1.3 };
   const padOf = (id) => (id === 'reproductive' && sex === 'f' ? 0.95 : PAD[id] || 0.82);
@@ -639,7 +639,7 @@ export async function mountAtlas(host, systems, { selected, onPick, reduced }) {
     if (!h) { tip.hidden = true; el.style.cursor = 'grab'; return; }
     const u = h.object.userData;
     const label = u.part ? ANATOMY3D[sel].parts.find((p) => p.id === u.part)?.he : sysName(u.sys);
-    const r = host.getBoundingClientRect();
+    const r = stage.getBoundingClientRect();
     tip.textContent = label; tip.style.left = `${e.clientX - r.left}px`; tip.style.top = `${e.clientY - r.top}px`; tip.hidden = false;
     el.style.cursor = 'pointer';
   });
@@ -673,11 +673,11 @@ export async function mountAtlas(host, systems, { selected, onPick, reduced }) {
     if (!m) { pin.hidden = true; return; }
     const b = new THREE.Box3().setFromObject(m);
     tmp.set((b.min.x + b.max.x) / 2, b.max.y, (b.min.z + b.max.z) / 2).project(camera);
-    const r = host.getBoundingClientRect();
+    const r = stage.getBoundingClientRect();
     const x = (tmp.x * 0.5 + 0.5) * r.width, y = (-tmp.y * 0.5 + 0.5) * r.height;
     const p = ANATOMY3D[sel].parts.find((q) => q.id === part);
     pin.querySelector('b').textContent = p.he; pin.querySelector('i').textContent = p.en;
-    pin.style.left = `${x}px`; pin.style.top = `${Math.max(170, y)}px`; pin.hidden = false;
+    pin.style.left = `${x}px`; pin.style.top = `${Math.max(60, y)}px`; pin.hidden = false;
   }
 
   // Render on demand: on change, while flying, and while the controls glide.
@@ -707,12 +707,12 @@ export async function mountAtlas(host, systems, { selected, onPick, reduced }) {
   controls.addEventListener('start', () => { fly = null; });
 
   function resize() {
-    const r = host.getBoundingClientRect();
+    const r = stage.getBoundingClientRect();
     if (!r.width || !r.height) return;
     renderer.setSize(r.width, r.height, false);
     camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); request();
   }
-  const ro = new ResizeObserver(resize); ro.observe(host); resize();
+  const ro = new ResizeObserver(resize); ro.observe(stage); resize();
 
   restyle();
   frameBox(boxOf(sel), VIEW.front, padOf(sel));
