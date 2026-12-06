@@ -470,7 +470,7 @@ function diseaseView(id, f, l) {
     <section class="glance rise">
       <p class="case-headline">${rich(d.insight)}</p>
       ${DISEASE3D[d.id] && readState().m !== '3d' ? `<button class="to-3d press-soft" data-mode-go="3d"><b>${d.name_he}, בגוף אמיתי</b><span>${DISEASE3D[d.id].map((pid) => ANATOMY3D[d.system].parts.find((p) => p.id === pid)?.he).filter(Boolean).join(', ')}: מוארים במודל התלת־ממדי.</span></button>` : ''}
-      ${casesFor(d.id).map(caseGo).join('')}
+      ${casesFor(d.id).map((c) => introCase(c, true)).join('')}
       ${known[0] ? item(known[0]) : ''}
       ${groupOf(d.id) ? `<button class="linkish" data-group-go="${groupOf(d.id)}">כל סוגי ה${GROUPS[groupOf(d.id)].name_he}, והתמונה הכוללת</button>` : ''}
       ${seeAlso(1)}
@@ -522,14 +522,15 @@ const PAGE_ROLES = [
 // The opening page: the film, the one-foot teaching, and one way in. The atlas itself is the next page (#v=home).
 // The example case, straight from the opening page: the model, the diagnosis in one line, and a door to each view on the body.
 const CASE_DOORS = [['body', 'בגוף'], ['spec', 'הדגימה והשוליים'], ['nodes', 'בלוטות הזקיף'], ['pet', 'PET-CT']];
-function introCase(c) {
+function introCase(c, panel) {
   const at = (v) => c.steps.findIndex((s) => s.view === v);
   const doors = CASE_DOORS.filter(([v]) => at(v) >= 0).map(([v, he]) => `<a class="ic-door btn press-soft" href="${caseHref(c)}&cs=${at(v)}">${he}</a>`).join('');
-  return `<section class="intro-case" aria-labelledby="h-icase">
+  const hid = `h-icase-${c.id}${panel ? '-p' : ''}`;
+  return `<section class="intro-case${panel ? ' in-panel' : ''}" aria-labelledby="${hid}">
     <a class="ic-img" href="${caseHref(c)}&cs=0" tabindex="-1" aria-hidden="true"><img src="${c.image}" alt="" loading="lazy"></a>
     <div class="ic-text">
       <p class="label">מקרה לדוגמה, על מודל הגוף</p>
-      <h2 id="h-icase" class="ic-name display"><a href="${caseHref(c)}&cs=0">${esc(c.name_he)}</a></h2>
+      <h2 id="${hid}" class="ic-name display"><a href="${caseHref(c)}&cs=0">${esc(c.name_he)}</a></h2>
       <p class="ic-dx">${rich(c.dx_he || c.headline_he)}</p>
       <p class="ic-line">${rich(c.headline_he)}</p>
       <nav class="ic-doors" aria-label="ישר אל">${doors}</nav>
