@@ -51,9 +51,10 @@ const ok = (name, cond) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${name}`); i
   ok('the case places the specimen in the breast', (await p3.locator('#key .krow.pin').first().innerText()).includes('שעה 8, חיצוני־תחתון'));
   ok('a case step moves the stage', await (async () => { await p3.locator('#case li[data-view="nodes"]').click(); return (await p3.locator('button[data-view="nodes"]').getAttribute('aria-pressed')) === 'true'; })());
   await p3.goto(`${BASE}/#s=reproductive&v=disease&d=breast-cancer&f=cancer`);
-  await p3.waitForSelector('a.case-go');
-  ok('the disease card opens the case inside the app', (await p3.locator('a.case-go').getAttribute('href')).includes('&c=anat'));
-  await p3.locator('a.case-go').click();
+  await p3.waitForSelector('.intro-case.in-panel');
+  ok('the disease card opens the case inside the app', (await p3.locator('.intro-case.in-panel .ic-name a').getAttribute('href')).includes('&c=anat'));
+  ok('the disease card has the same four doors as the opening page', (await p3.locator('.intro-case.in-panel .ic-door').count()) === 4 && (await p3.locator('.intro-case.in-panel .ic-door').last().getAttribute('href')).endsWith('&cs=7'));
+  await p3.locator('.intro-case.in-panel .ic-name a').click();
   await p3.waitForSelector('.case-steps.live li.on');
   ok('the case keeps the app frame: same bar, same stage, eight steps', (await p3.locator('.case-steps.live li').count()) === 8 && await p3.locator('header.bar ai-menu').count() === 1 && await p3.locator('.frame-main .stage').isVisible());
   await p3.locator('[data-case-go="5"]').click();

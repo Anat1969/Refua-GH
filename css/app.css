@@ -1042,3 +1042,6 @@ p.insight:not(:has(mark)) { background: linear-gradient(transparent 38%, var(--m
 .intro-case .ic-door { font-size: 14px; font-weight: 600; padding: 6px 12px; color: var(--ink); text-decoration: none; }
 .intro-case .ic-consent { margin: 4px 0 0; font-size: 12px; color: var(--graphite); }
 @media (max-width: 600px) { .intro-case { grid-template-columns: minmax(0, 1fr); } .intro-case .ic-img img { aspect-ratio: 16 / 9; } }
+.intro-case.in-panel { grid-template-columns: minmax(0, 1fr); margin: var(--s3) 0; }
+.intro-case.in-panel .ic-img img { aspect-ratio: 16 / 9; }
+.intro-case.in-panel .ic-name { font-size: 22px; }
