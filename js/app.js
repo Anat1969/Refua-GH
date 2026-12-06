@@ -520,6 +520,23 @@ const PAGE_ROLES = [
 ];
 
 // The opening page: the film, the one-foot teaching, and one way in. The atlas itself is the next page (#v=home).
+// The example case, straight from the opening page: the model, the diagnosis in one line, and a door to each view on the body.
+const CASE_DOORS = [['body', 'בגוף'], ['spec', 'הדגימה והשוליים'], ['nodes', 'בלוטות הזקיף'], ['pet', 'PET-CT']];
+function introCase(c) {
+  const at = (v) => c.steps.findIndex((s) => s.view === v);
+  const doors = CASE_DOORS.filter(([v]) => at(v) >= 0).map(([v, he]) => `<a class="ic-door btn press-soft" href="${caseHref(c)}&cs=${at(v)}">${he}</a>`).join('');
+  return `<section class="intro-case" aria-labelledby="h-icase">
+    <a class="ic-img" href="${caseHref(c)}&cs=0" tabindex="-1" aria-hidden="true"><img src="${c.image}" alt="" loading="lazy"></a>
+    <div class="ic-text">
+      <p class="label">מקרה לדוגמה, על מודל הגוף</p>
+      <h2 id="h-icase" class="ic-name display"><a href="${caseHref(c)}&cs=0">${esc(c.name_he)}</a></h2>
+      <p class="ic-dx">${rich(c.dx_he || c.headline_he)}</p>
+      <p class="ic-line">${rich(c.headline_he)}</p>
+      <nav class="ic-doors" aria-label="ישר אל">${doors}</nav>
+      <p class="ic-consent">${esc(c.consent_he)}</p>
+    </div>
+  </section>`;
+}
 function introView() {
   const n = (x) => `<span class="num">${x}</span>`;
   const c = CASES[0];
@@ -541,8 +558,8 @@ function introView() {
       </ul>
       <div class="intro-cta">
         <button class="enter press" data-enter>כניסה לגוף</button>
-        ${c ? `<a class="enter alt press-soft" href="${caseHref(c)}">מקרה לדוגמה: ${esc(c.name_he)}</a>` : ''}
       </div>
+      ${c ? introCase(c) : ''}
     </div>
     <div class="intro-video"><div class="home-demo" data-aoa-demo="hero" aria-label="סרטון הדגמה"></div></div>
     <section class="page-roles" aria-labelledby="h-roles">

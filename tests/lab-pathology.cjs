@@ -20,10 +20,12 @@ const ok = (name, cond) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${name}`); i
   await page.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 90000 });
   ok('example banner shows without a report', await page.locator('#demo').isVisible());
   ok('body view is the first view', (await page.locator('button[data-view="body"]').getAttribute('aria-pressed')) === 'true');
-  ok('two pins in the body view', (await page.locator('.tag.pin:visible').count()) === 2);
+  ok('two pins in the body view', (await page.locator('#tags .tag.pin:visible').count()) === 2);
+  ok('nothing written on the body: each pin is a numbered point, its words in the key', (await page.locator('#tags .tag.pin:visible').allInnerTexts()).every((t) => /^\d+$/.test(t.trim())) && (await page.locator('#key .krow:visible').count()) === 2);
 
   await page.locator('button[data-view="spec"]').click();
   ok('six margin labels on the specimen', (await page.locator('.tag[data-dir]:visible').count()) === 6);
+  ok('a point pressed on the specimen lights its line in the key', await (async () => { await page.locator('.tag[data-dir]:visible').first().dispatchEvent('click'); return (await page.locator('#key .krow.lit').count()) === 1; })());
   ok('six rows in the margin table', (await page.locator('#mg tr').count()) === 7);
   ok('the nearest margin is marked once', (await page.locator('#mg tr.near').count()) === 1);
 
@@ -46,7 +48,7 @@ const ok = (name, cond) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${name}`); i
   await p3.goto(`${BASE}/lab/pathology.html?case=anat`);
   await p3.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 90000 });
   ok('the lab case card shows its name and the seven pathology steps, without the scan', (await p3.locator('#case h2').innerText()).length > 3 && (await p3.locator('#case li').count()) === 7);
-  ok('the case places the specimen in the breast', (await p3.locator('.tag.pin[data-pin="breast"]').innerText()).includes('שעה 8, חיצוני־תחתון'));
+  ok('the case places the specimen in the breast', (await p3.locator('#key .krow.pin').first().innerText()).includes('שעה 8, חיצוני־תחתון'));
   ok('a case step moves the stage', await (async () => { await p3.locator('#case li[data-view="nodes"]').click(); return (await p3.locator('button[data-view="nodes"]').getAttribute('aria-pressed')) === 'true'; })());
   await p3.goto(`${BASE}/#s=reproductive&v=disease&d=breast-cancer&f=cancer`);
   await p3.waitForSelector('a.case-go');

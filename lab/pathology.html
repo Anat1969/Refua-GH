@@ -25,10 +25,11 @@ body { font-family: var(--sans); color: var(--ink); background: var(--paper); di
 .lab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); height: calc(100vh - var(--tb-h, 0px)); }
 .lab > .stage { grid-column: 2; grid-row: 1; }
 .lab > .panel { grid-column: 1; grid-row: 1; }
-.stage { position: relative; min-height: 0; overflow: hidden; direction: ltr; background: radial-gradient(120% 90% at 50% 35%, #ffffff 0%, #f7f5f0 70%, #efebe2 100%); }
+.stage { position: relative; min-height: 0; overflow: hidden; direction: rtl; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-areas: "hud hud" "view key" "cut cut" "foot foot"; gap: 10px 14px; padding: 14px 16px 10px; background: var(--paper); }
+.stage .view { grid-area: view; position: relative; min-height: 0; overflow: hidden; direction: ltr; background: radial-gradient(120% 90% at 50% 35%, #ffffff 0%, #f7f5f0 70%, #efebe2 100%); }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 .stage canvas:active { cursor: grabbing; }
-.hud { position: absolute; inset-inline: 16px; top: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; pointer-events: none; direction: rtl; }
+.hud { grid-area: hud; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; pointer-events: none; direction: rtl; }
 .hud > * { pointer-events: auto; }
 .brand .k { font-size: 12px; letter-spacing: .06em; color: var(--graphite); }
 .brand h1 { margin: 2px 0 0; font-family: var(--display); font-weight: 900; font-size: clamp(24px, 2.3vw, 36px); line-height: 1.05; }
@@ -37,6 +38,19 @@ body { font-family: var(--sans); color: var(--ink); background: var(--paper); di
 .btn { font: inherit; font-size: 13.5px; padding: 7px 13px; border: 0; background: #fff; color: var(--ink); cursor: pointer; border-radius: 0; box-shadow: 0 1px 0 var(--hair), 0 2px 10px rgba(22,32,43,.08); transition: transform .15s, background .15s; }
 .btn:hover { transform: translateY(-1px); background: var(--mist); }
 .btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.tag.dot { position: absolute; transform: translate(-50%, -50%); width: 20px; height: 20px; padding: 0; border-radius: 50%; display: grid; place-items: center; font: 700 11.5px/1 var(--mono); background: var(--ink); color: #fff; box-shadow: 0 0 0 2px #fff, 0 1px 5px rgba(0,0,0,.3); pointer-events: auto; cursor: pointer; white-space: nowrap; transition: transform .15s; }
+.tag.dot.near { background: var(--marker); color: var(--ink); }
+.tag.dot.pin { transform: translate(-50%, -50%); padding: 0; text-align: center; }
+.tag.dot.pin::after { display: none; }
+.tag.dot.hot-on { transform: translate(-50%, -50%) scale(1.45); z-index: 3; }
+.key { grid-area: key; width: 260px; list-style: none; margin: 0; padding: 6px 0 0; border-top: 2px solid var(--ink); display: grid; gap: 4px; align-content: start; overflow: auto; min-height: 0; direction: rtl; scrollbar-width: thin; }
+.key:not(:has(> li:not([hidden]))) { display: none; }
+.krow { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; align-items: start; font-size: 13px; line-height: 1.35; padding: 3px 4px; }
+.krow:hover, .krow.lit { background: var(--marker); }
+.krow.lit { box-shadow: inset -3px 0 0 var(--ink); }
+.krow .tag.dot { position: static; transform: none; box-shadow: none; pointer-events: none; }
+.krow small { display: block; color: var(--graphite); font-size: 11.5px; }
+.krow.near > span { background: var(--marker); }
 .tag { position: absolute; pointer-events: none; direction: rtl; transform: translate(-50%, -50%); font-size: 12.5px; line-height: 1.25; padding: 3px 7px; background: rgba(255,255,255,.92); color: var(--ink); white-space: nowrap; box-shadow: 0 1px 6px rgba(22,32,43,.12); }
 .tag b { font-weight: 700; }
 .n { font-family: var(--mono); font-size: .92em; direction: ltr; unicode-bidi: isolate; }
@@ -46,9 +60,9 @@ body { font-family: var(--sans); color: var(--ink); background: var(--paper); di
 .tag.pin::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: 26px; background: var(--ink); }
 .tag.pin small { display: block; color: var(--graphite); font-size: 11.5px; }
 .loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--graphite); font-size: 14px; direction: rtl; }
-.foot { position: absolute; inset-inline: 16px; bottom: 10px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--graphite); direction: rtl; }
+.foot { grid-area: foot; margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--graphite); direction: rtl; }
 .foot a { color: inherit; }
-.cutbar { position: absolute; inset-inline-start: 16px; bottom: 44px; direction: rtl; display: flex; align-items: center; gap: 8px; font-size: 13px; background: rgba(255,255,255,.9); padding: 6px 10px; box-shadow: 0 1px 6px rgba(22,32,43,.1); }
+.cutbar { grid-area: cut; justify-self: start; direction: rtl; display: flex; align-items: center; gap: 8px; font-size: 13px; }
 input[type=range] { accent-color: var(--ink); direction: ltr; }
 
 .panel { border-inline-end: 1px solid var(--hair); overflow: auto; padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 16px; }
@@ -103,13 +117,15 @@ ol.q { margin: 10px 0 0; padding-inline-start: 20px; font-size: 14.5px; line-hei
 .decl { font-size: 12.5px; color: var(--graphite); line-height: 1.55; border-top: 1px solid var(--hair); padding-top: 10px; margin: 0; }
 .decl a { color: inherit; }
 @media (max-width: 900px) {
-  .lab { grid-template-columns: minmax(0, 1fr); grid-template-rows: 64vh auto; height: auto; }
+  .lab { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; height: auto; }
   .lab > .stage, .lab > .panel { grid-column: 1; grid-row: auto; }
   .panel { border-inline-end: 0; border-top: 1px solid var(--hair); }
   .brand p { display: none; }
   .hud { flex-direction: column; gap: 6px; }
   .views { justify-content: flex-start; }
-  .tag { font-size: 11px; padding: 2px 5px; }
+  .tag:not(.dot) { font-size: 11px; padding: 2px 5px; }
+  .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 56vh auto auto auto; grid-template-areas: "hud" "view" "key" "cut" "foot"; }
+  .key { width: auto; max-height: 30vh; }
 }
 </style>
 <link rel="stylesheet" href="../css/buttons.css">
@@ -136,8 +152,11 @@ ol.q { margin: 10px 0 0; padding-inline-start: 20px; font-size: 14.5px; line-hei
         <button class="btn" data-view="ext" id="v-ext">ההרחבה</button>
       </div>
     </div>
-    <div class="loading" id="loading">טוען את הגוף…</div>
-    <div id="tags"></div>
+    <div class="view" id="view">
+      <div class="loading" id="loading">טוען את הגוף…</div>
+      <div id="tags"></div>
+    </div>
+    <ol class="key" id="key" aria-label="מה מסומן"></ol>
     <label class="cutbar" id="cutbar"><span>חתך מלפנים לאחור</span><input type="range" id="cut" min="0" max="100" value="0" aria-label="עומק החתך"></label>
     <p class="foot">
       <span>מודל הגוף: <a href="https://humanatlas.io" target="_blank" rel="noopener">Human Reference Atlas</a>, NIH, ברישיון CC BY 4.0. הדגימה, הגידול והבלוטות מצוירים כאליפסואידים לפי המידות בדוח.</span>
@@ -279,11 +298,13 @@ function persist() {
 
 // --- three
 const stage = document.getElementById('stage');
+// Nothing sits on the body (Anat, 06.12.2026): the title and views above it, the key, cut and credit below it; inside, only numbered points.
+const viewEl = document.getElementById('view'); const keyEl = document.getElementById('key');
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.localClippingEnabled = true;
-stage.prepend(renderer.domElement);
+viewEl.prepend(renderer.domElement);
 const scene = new THREE.Scene();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.9;
@@ -312,9 +333,19 @@ function outlineMat(w) {
     side: THREE.BackSide,
   });
 }
+// A finding is a numbered point on the body; its words are in the key. A scale label (dirn) stays as text, beside the specimen on the table.
 function tag(html, pos, cls = '') {
-  const el = document.createElement('div'); el.className = `tag ${cls}`; el.innerHTML = html; tagsEl.appendChild(el);
-  tags.push({ el, pos }); return el;
+  const el = document.createElement('span'); el.className = `tag ${cls}`;
+  const t = { el, pos };
+  if (/\bdirn\b/.test(cls)) el.innerHTML = html;
+  else {
+    el.classList.add('dot'); el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', 'לשורה במקרא');
+    const row = document.createElement('li'); row.className = `krow ${cls}`; row.innerHTML = `<i class="tag dot ${cls}"></i><span>${html}</span>`; keyEl.appendChild(row); t.row = row;
+    row.addEventListener('pointerenter', () => el.classList.add('hot-on')); row.addEventListener('pointerleave', () => el.classList.remove('hot-on'));
+    const lightRow = () => { keyEl.querySelectorAll('.krow.lit').forEach((r) => r.classList.remove('lit')); row.classList.add('lit'); row.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+    el.addEventListener('click', lightRow); el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lightRow(); } });
+  }
+  tagsEl.appendChild(el); tags.push(t); return el;
 }
 function ellipsoid(a, b, c, mat, seg = 48) {
   const g = new THREE.SphereGeometry(1, seg, Math.round(seg * 0.66)); g.scale(a, b, c); g.computeVertexNormals();
@@ -331,7 +362,7 @@ function axes() {
 }
 
 function buildFindings() {
-  findG.clear(); tags.forEach((t) => t.el.remove()); tags = []; anchors = {};
+  findG.clear(); tags.forEach((t) => { t.el.remove(); t.row?.remove(); }); tags = []; anchors = {};
   const ax = axes(); const s = R.side === 'R' ? -1 : 1;
   const half = new THREE.Vector3(R.ml / 2, R.ap / 2, R.si / 2);
 
@@ -448,7 +479,7 @@ function layout() {
   const { spec, nodes, list, half, tableOnly } = findG.userData; const s = R.side === 'R' ? -1 : 1;
   const inBody = view === 'body';
   tableOnly.forEach((o) => { o.visible = !inBody; });
-  tags.forEach((t) => { if (t.body) { t.el.remove(); } }); tags = tags.filter((t) => !t.body);
+  tags.forEach((t) => { if (t.body) { t.el.remove(); t.row?.remove(); } }); tags = tags.filter((t) => !t.body);
   if (inBody && nipple) {
     const nip = new THREE.Vector3(s * Math.abs(nipple.x), nipple.y, nipple.z);
     const h = parseInt(R.clock, 10);
@@ -461,12 +492,12 @@ function layout() {
       if ((out && dx * s < 0) || (inn && dx * s > 0)) dx = -dx;
       spec.position.set(nip.x + dx, nip.y + half.y + 5, nip.z + Math.cos(a) * rad);
     }
-    const top = new THREE.Vector3(nip.x, nip.y - 6, nip.z + 62);
+    const top = h ? spec.position.clone() : new THREE.Vector3(nip.x, nip.y - 6, nip.z);
     const t1 = tag(`<b>כריתה חלקית, שד ${R.side === 'R' ? 'ימין' : 'שמאל'}</b><small>${h ? `שעה ${h}${QUADS[R.quad] ? `, ${QUADS[R.quad]}` : ''}${R.near === 'retro' ? ', מאחורי העטרה' : ''} · מיקום מקורב` : 'המיקום בתוך השד לא נכתב בדוח'}</small>`, top, 'pin'); tags[tags.length - 1].body = true; t1.dataset.pin = 'breast';
     // Sentinel nodes sit in the armpit; the exact spot is not in the report, so the place is representative.
     const axl = new THREE.Vector3(s * 150, -78, 1322);
     list.forEach((g, i) => { g.position.set(axl.x + s * i * 9, axl.y + i * 4, axl.z + i * 12); g.rotation.set(0, 0.5 * s, 0); });
-    if (list.length) { const t2 = tag(`<b>${list.length === 1 ? 'בלוטת זקיף' : `${list.length} בלוטות זקיף`}, בית השחי</b><small>מיקום מייצג</small>`, new THREE.Vector3(axl.x + s * 6, axl.y - 8, axl.z + 24), 'pin'); tags[tags.length - 1].body = true; t2.dataset.pin = 'axilla'; }
+    if (list.length) { const t2 = tag(`<b>${list.length === 1 ? 'בלוטת זקיף' : `${list.length} בלוטות זקיף`}, בית השחי</b><small>מיקום מייצג</small>`, axl.clone(), 'pin'); tags[tags.length - 1].body = true; t2.dataset.pin = 'axilla'; }
   } else {
     spec.visible = true; spec.position.set(0, 0, 0);
     const base = new THREE.Vector3(s * (half.x + 26), 0, half.z + 4);
@@ -496,7 +527,7 @@ function frame(v, instant) {
   }
   world.updateMatrixWorld(true);
   const target = c.applyMatrix4(world.matrixWorld); const d = dir.normalize().applyQuaternion(world.quaternion);
-  const dist = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * (stage.clientWidth < stage.clientHeight ? stage.clientHeight / stage.clientWidth : 1);
+  const dist = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * (viewEl.clientWidth < viewEl.clientHeight ? viewEl.clientHeight / viewEl.clientWidth : 1);
   controls.target.copy(target); camera.position.copy(target).addScaledVector(d, dist);
   camera.near = dist / 60; camera.far = dist * 20; camera.updateProjectionMatrix();
   setCut(0); document.getElementById('cut').value = 0;
@@ -590,25 +621,24 @@ addEventListener('hashchange', () => { R = load(); buildForm(); renderPanel(); b
 
 const v3 = new THREE.Vector3();
 function placeTags() {
-  const w = stage.clientWidth, h = stage.clientHeight;
+  const w = viewEl.clientWidth, h = viewEl.clientHeight; let n = 0;
   for (const t of tags) {
+    if (t.row) t.row.hidden = t.el.hidden;
     if (t.el.hidden) continue;
+    if (t.row) { const k = String(++n); if (t.el.textContent !== k) { t.el.textContent = k; t.row.firstChild.textContent = k; } }
     v3.copy(t.pos); (t.el.classList.contains('pin') || !findG.userData.spec ? world : findG.userData.spec).localToWorld(v3);
     if (t.body && !t.el.classList.contains('pin')) { v3.copy(t.pos); world.localToWorld(v3); }
     v3.project(camera);
     t.x = (v3.x * 0.5 + 0.5) * w; t.y = (-v3.y * 0.5 + 0.5) * h;
     t.el.style.visibility = v3.z > 1 ? 'hidden' : 'visible';
   }
-  // Labels that land on each other are pushed apart, top to bottom.
-  const live = tags.filter((t) => !t.el.hidden && !t.el.classList.contains('pin')).sort((a, b) => a.y - b.y);
-  for (let i = 0; i < live.length; i++) for (let j = 0; j < i; j++) {
-    const a = live[j], b = live[i]; const bw = (a.el.offsetWidth + b.el.offsetWidth) / 2 + 6, bh = (a.el.offsetHeight + b.el.offsetHeight) / 2 + 3;
-    if (Math.abs(a.x - b.x) < bw && b.y - a.y < bh) b.y = a.y + bh;
-  }
-  for (const t of tags) if (!t.el.hidden) { t.el.style.left = `${t.x}px`; t.el.style.top = `${t.y}px`; }
+  // two points that fall on each other step apart, so both numbers can be read
+  const live = tags.filter((t) => !t.el.hidden && t.row).sort((a, b) => a.y - b.y);
+  for (let i = 0; i < live.length; i++) for (let j = 0; j < i; j++) { const a = live[j], b = live[i]; if (Math.abs(a.x - b.x) < 20 && Math.abs(b.y - a.y) < 20) b.x = a.x + (b.x >= a.x ? 20 : -20); }
+  for (const t of tags) if (!t.el.hidden) { t.el.style.left = `${Math.min(w - 12, Math.max(12, t.x))}px`; t.el.style.top = `${Math.min(h - 12, Math.max(12, t.y))}px`; }
 }
-function resize() { const r = stage.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); request(); }
-new ResizeObserver(resize).observe(stage); resize();
+function resize() { const r = viewEl.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); request(); }
+new ResizeObserver(resize).observe(viewEl); resize();
 renderer.setAnimationLoop(() => { controls.update(); if (dirty <= 0) return; dirty--; scene.updateMatrixWorld(); placeTags(); renderer.render(scene, camera); });
 
 buildForm(); renderPanel(); buildFindings(); frame('spec', true);
