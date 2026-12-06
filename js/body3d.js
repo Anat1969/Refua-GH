@@ -400,10 +400,17 @@ export async function mountAtlas(host, systems, { selected, onPick, reduced }) {
   // A finding is a small numbered point on the body; its words live in the key beside the stage, never on the body (Anat, 06.12.2026).
   const keyEl = $('.b3-key');
   function caseTag(html, pos, views, cls = '') {
-    const el = document.createElement('span'); el.className = `b3-dot ${cls}`; el.setAttribute('aria-hidden', 'true'); stage.appendChild(el);
+    const el = document.createElement('span'); el.className = `b3-dot ${cls}`; el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', 'לשורה במקרא'); stage.appendChild(el);
     const row = document.createElement('li'); row.className = `b3-krow ${cls}`; row.innerHTML = `<i class="b3-dot ${cls}"></i><span>${html}</span>`; keyEl.appendChild(row);
     row.addEventListener('pointerenter', () => el.classList.add('hot-on'));
     row.addEventListener('pointerleave', () => el.classList.remove('hot-on'));
+    // and the other way: a point pressed on the body lights its line in the key
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
+    el.addEventListener('click', () => {
+      keyEl.querySelectorAll('.b3-krow.lit').forEach((r) => r.classList.remove('lit'));
+      row.classList.add('lit'); keyEl.scrollBy({ top: row.offsetTop - keyEl.scrollTop - 6, behavior: 'smooth' });
+      if (matchMedia('(max-width: 720px)').matches) row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
     cs.tags.push({ el, row, pos, views });
   }
   function buildCase(c) {
